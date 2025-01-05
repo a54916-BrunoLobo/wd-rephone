@@ -1,0 +1,56 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f2f2f2;
+    font-family: "inter";
+}
+
+footer {
+    margin-top: auto;
+}
+
+.gradient-bar {
+    height: 100px;
+    background: linear-gradient(to right, #B7D3F2, #e9bfb1);
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    width: 100%;
+}
+.card {
+    border-radius: 10px;
+}
+
+.purchase-history {
+    max-width: 100%;
+    margin: 0;
+    gap: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.purchase-history .col-lg-3,
+.purchase-history .col-md-6,
+.purchase-history .col-sm-6 {
+    max-width: 200px;
+    flex: 0 0 200px;
+    margin-bottom: 15px;
+}
+
+.card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+    .purchase-history .col-lg-3,
+    .purchase-history .col-md-6,
+    .purchase-history .col-sm-6 {
+        max-width: 180px;
+        flex: 0 0 180px;
+    }
+}
