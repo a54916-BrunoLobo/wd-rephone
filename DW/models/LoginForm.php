@@ -65,17 +65,17 @@ class LoginForm extends Model
         return false;
     }
 
-    /**
-     * Finds user by [[username]]
-     *
-     * @return User|null
-     */
-    public function getUser()
-    {
-        if ($this->_user === false) {
-            $this->_user = User::findByUsername($this->username);
-        }
+    // /**
+    //  * Finds user by [[username]]
+    //  *
+    //  * @return User|null
+    //  */
+    // public function getUser()
+    // {
+    //     if ($this->_user === false) {
+    //         $this->_user = Users::findByUsername($this->username);
+    //     }
 
-        return $this->_user;
-    }
+    //     return $this->_user;
+    // }
 }
