@@ -5,6 +5,7 @@ use yii\helpers\Url;
 
 $this->title = 'RePhone - DetalhesEntrega';
 $this->registerCssFile('@web/css/det_ent.css');
+$this->registerCssFile('@web/css/global.css');
 ?>
 
 <div class="container mt-5">

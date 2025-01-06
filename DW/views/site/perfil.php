@@ -7,8 +7,8 @@ $this->title = 'RePhone - Perfil';
 
 $this->registerCssFile('@web/css/perfil.css');
 ?>
-
-    <div class="container my-5" style="font-family:inter">
+    
+    <div class="container" style="font-family:inter">
         <div class="card">
 
             <div class="gradient-bar"></div>

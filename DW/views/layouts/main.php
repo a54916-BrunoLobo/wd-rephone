@@ -34,9 +34,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <body class="d-flex flex-column h-100">
 <?php $this->beginBody() ?>
 
-<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register'])): ?>
-<nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF;">
-    <div class="container-fluid ms-5 ms-lg-5">
+<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register', 'carrinho', 'det_ent'])): ?>
+<nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF; margin-bottom:-40px">
+    <div class="container-fluid ms-4 ms-lg-5">
         <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -67,9 +67,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 </nav>
 <?php endif; ?>
 
-<main id="main" class="flex-shrink-0" role="main">
+<main>
     <?php if (Yii::$app->controller->action->id === 'carrinho'): ?>
-        <div style="background-color: #e0e0e0;">
+        <div style="background-color: #f2f2f2;">
             <?= $content ?>
         </div>
     <?php else: ?>
@@ -83,7 +83,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php endif ?>
 </main>
 
-<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register'])): ?>
+<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register', 'carrinho'])): ?>
 <footer id="footer" class="mt-auto py-3 bg-light"> 
 <div class="container" style="padding-top:10px;">
             <div class="row">
@@ -115,7 +115,6 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                         <li class="text-black text-decoration-none" style="font-weight:300">Kamert</li>
                     </ul>
                 </div>
-
             </div>
         </div>
 </footer>
