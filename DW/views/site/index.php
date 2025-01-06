@@ -2,52 +2,161 @@
 
 /** @var yii\web\View $this */
 
-$this->title = 'My Yii Application';
+$this->title = 'Rephone - Home';
+
+$this->registerCssFile('@web/css/index.css');
 ?>
-<div class="site-index">
 
-    <div class="jumbotron text-center bg-transparent mt-5 mb-5">
-        <h1 class="display-4">Congratulations!</h1>
+    <main class="container mt-5 pt-5">
 
-        <p class="lead">You have successfully created your Yii-powered application.</p>
+        <div class="section">
+            <div class="container py-5">
+                <div class="row align-items-center">
 
-        <p><a class="btn btn-lg btn-success" href="https://www.yiiframework.com">Get started with Yii</a></p>
-    </div>
+                    <div class="col-md-6 text-center">
+                        <div class="mockup-box mx-auto"></div>
+                    </div>
 
-    <div class="body-content">
-
-        <div class="row">
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/doc/">Yii Documentation &raquo;</a></p>
-            </div>
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/forum/">Yii Forum &raquo;</a></p>
-            </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/extensions/">Yii Extensions &raquo;</a></p>
+                    <div class="col-md-6 text-center">
+                        <h3 class="mb-3 mt-3">Preparado para começar?</h3>
+                        <p class="mb-4">
+                            Dá Login e controla todas as tuas compras na aba de Perfil. <br>
+                            Caso ainda não tenhas conta, regista-te agora.
+                        </p>
+                        <div class="button-group d-flex justify-content-center gap-3">
+                            <a href="../register/register.php" class="btn btn-dark btn-lg w-50">Registar Conta</a>
+                            <a href="../login/login.php" class="btn btn-outline-dark btn-lg w-50">Login</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-    </div>
-</div>
+        <div class="section">
+            <div class="text-center mb-5">
+                <h3 class="mb-2" style="font-weight:600px;">Ofertas Populares</h3>
+                <p>Telemóveis mais requesitados pelos nossos clientes.</p>
+            </div>
+            <div class="row text-center mb-5">
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="mockup-card mx-auto mt-4"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">NAME</h6>
+                            <a href="#" class="stretched-link">Mais Detalhes &raquo;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container text-center section">
+
+            <div class="text-center mb-5">
+                <h3 class="mb-2" style="font-weight:600px;">Escolhe o que desejas.</h3>
+            </div>
+            <div class="row text-center">
+
+                <div class="col-6 mb-4">
+                    <div class="card shadow-sm">
+                        <a href="#" class="stretched-link">
+                            <div class="mockup-large mx-auto mt-4"></div>
+                            <div class="card-body">
+                                <h6 class="card-title">Económicos</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-4">
+                    <div class="card shadow-sm">
+                        <a href="#" class="stretched-link">
+                            <div class="mockup-large mx-auto mt-4"></div>
+                            <div class="card-body">
+                                <h6 class="card-title">Mais Vendidos</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row text-center">
+
+                <div class="col-6 mb-4">
+                    <div class="card shadow-sm">
+                        <a href="#" class="stretched-link">
+                            <div class="mockup-large mx-auto mt-4"></div>
+                            <div class="card-body">
+                                <h6 class="card-title">Recondicionados</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-4">
+                    <div class="card shadow-sm">
+                        <a href="#" class="stretched-link">
+                            <div class="mockup-large mx-auto mt-4"></div>
+                            <div class="card-body">
+                                <h6 class="card-title">Topo de Gama</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    

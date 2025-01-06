@@ -34,36 +34,42 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <body class="d-flex flex-column h-100">
 <?php $this->beginBody() ?>
 
-<header id="header">
-    <?php
-    NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
-    ]);
-    echo Nav::widget([
-        'options' => ['class' => 'navbar-nav'],
-        'items' => [
-            ['label' => 'Home', 'url' => ['/site/index']],
-            ['label' => 'About', 'url' => ['/site/about']],
-            ['label' => 'Contact', 'url' => ['/site/contact']],
-            ['label' => 'Login', 'url' => ['/site/login']],       
-            ['label' => 'Register', 'url' => ['/site/register']],       
-            ['label' => 'Perfil', 'url' => ['/site/perfil']],       
-            ['label' => 'Catalogo', 'url' => ['/site/catalogo']],
-            ['label' => 'Carrinho', 'url' => ['/site/carrinho']],
-            ['label' => 'Comparar', 'url' => ['/site/comparar']],
-            ['label' => 'Detalhes de Entrega', 'url' => ['/site/det_ent']],
-            ['label' => 'Detalhes de Telemovel', 'url' => ['/site/det_tele']],
-        ]
-    ]);
-    NavBar::end();
-    ?>
-</header>
+<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register'])): ?>
+<nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF;">
+    <div class="container-fluid ms-5 ms-lg-5">
+        <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand text-black fs-3 ms-2" style="font-weight: bolder;" href="<?= Yii::$app->homeUrl ?>">RePhone</a>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>">Loja</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="#">Recondicionados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/comparar']) ?>">Comparar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/about']) ?>">Sobre nós</a>
+                </li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center session-button" style="font-family: inter">
+            <a href="<?= Yii::$app->urlManager->createUrl(['site/login']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                <i class="bi bi-person fs-3"></i>
+                <span>Iniciar Sessão</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<?php endif; ?>
 
 <main id="main" class="flex-shrink-0" role="main">
-    <?php if (Yii::$app->controller->action->id === 'teste'): ?>
-        <div class="d-flex justify-content-center align-items-center" style="height: 100vh; background-color: #f2f2f2;">
+    <?php if (Yii::$app->controller->action->id === 'carrinho'): ?>
+        <div style="background-color: #e0e0e0;">
             <?= $content ?>
         </div>
     <?php else: ?>
@@ -77,15 +83,43 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php endif ?>
 </main>
 
+<?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register'])): ?>
+<footer id="footer" class="mt-auto py-3 bg-light"> 
+<div class="container" style="padding-top:10px;">
+            <div class="row">
+                <div class="col-md-3 text-center text-md-start">
+                    <h5 class="fw-bold">REPHONE</h5>
+                    <p style="font-weight:300">© 2024 – 2029</p>
+                    <p style="font-weight:300">All Rights Reserved</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h6 class="fw-bold">Links Úteis</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="../about_us/about_us.php" class="text-black text-decoration-none" style="font-weight:300">Sobre nós</a></li>
+                        <li><a href="#" class="text-black text-decoration-none" style="font-weight:300">Comparar</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h6 class="fw-bold">Info</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="https://en.wikipedia.org/wiki/HTTP_cookie" class="text-black text-decoration-none" style="font-weight:300">O que são cookies?</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=G6TJ7EQU8n4" class="text-black text-decoration-none" style="font-weight:300">Política de Privacidade</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=6X_cC0WbLmI" class="text-black text-decoration-none" style="font-weight:300">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h6 class="fw-bold">Parceiros</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-black text-decoration-none" style="font-weight:300">Lidl</li>
+                        <li class="text-black text-decoration-none" style="font-weight:300">Fly Padel</li>
+                        <li class="text-black text-decoration-none" style="font-weight:300">Kamert</li>
+                    </ul>
+                </div>
 
-<footer id="footer" class="mt-auto py-3 bg-light">
-    <div class="container">
-        <div class="row text-muted">
-            <div class="col-md-6 text-center text-md-start">&copy; My Company <?= date('Y') ?></div>
-            <div class="col-md-6 text-center text-md-end"><?= Yii::powered() ?></div>
+            </div>
         </div>
-    </div>
 </footer>
+<?php endif; ?>
 
 <?php $this->endBody() ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>

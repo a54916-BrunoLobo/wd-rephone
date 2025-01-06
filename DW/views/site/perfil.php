@@ -5,45 +5,8 @@ use yii\helpers\Url;
 
 $this->title = 'RePhone - Perfil';
 
-$this->registerCssFile('@web/css/pwrfil.css');
+$this->registerCssFile('@web/css/perfil.css');
 ?>
-<nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF;">
-
-<div class="container-fluid ms-5 ms-lg-5">
-
-            <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <a class="navbar-brand text-black fs-3 ms-2" style="font-weight: bolder; font-family: inter" href="../index/index.php">RePhone</a>
-
-            <div class="collapse navbar-collapse justify-content-between" id="navbarNav" style="font-family:inter">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500;" href="../Catalgo/Catalgo.php">Loja</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500;" href="#">Recondicionados</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500;" href="../Comparar/Comparar.php">Comparar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500;" href="../about_us/about_us.php">Sobre nós</a>
-                    </li>
-                </ul>
-            </div>
-
-
-            <div class="d-flex align-items-center" style="font-family: inter">
-                <a href="../Carrinho/carrinho.php" class="btn d-flex flex-column align-items-center text-black me-4" style="border: none; background: none;">
-                    <i class="bi bi-cart-fill fs-3"></i>
-                    <span>Carrinho</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
 
     <div class="container my-5" style="font-family:inter">
         <div class="card">

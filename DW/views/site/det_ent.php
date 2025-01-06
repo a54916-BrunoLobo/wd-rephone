@@ -4,72 +4,59 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 $this->title = 'RePhone - DetalhesEntrega';
-
 $this->registerCssFile('@web/css/det_ent.css');
 ?>
 
-
-<div class="top-bar"> </div>
-    <h1 class="Voltar"> < Voltar </h1>
-    <h1 class="RePhone"> RePhone </h1>
-    <div class="container-fluid">
-        <div class="form-container1">
-            <h2 class="DE"> Detalhes de Entrega </h2>
-            <form>
-                <div class="input1">
-                    <h4 class="Text-PM"> Primeiro Nome <span class="asterisco">*</span></h4>
-                    <input type="text" class="PM" id=PM placeholder="" required>
-                    <h4 class="Text-UM"> Último Nome <span class="asterisco">*</span></h4>
-                    <input type="text" class="UM" placeholder="" required>
-                </div>
-
-                <div class="input2">
-                    <h4 class="Text-Email"> Email <span class="asterisco">*</span></h4>
-                    <input type="email" class="Email" placeholder="" required>
-                </div>
-
-                <div class="input3">
-                    <h4 class="Text-NIF"> NIF (Opcional) </h4>
-                    <input type="text" class="NIF" placeholder="" required>
-                    <h4 class="Text-TELE"> Telefone <span class="asterisco">*</span></h4>
-                    <input type="text" class="TELE" placeholder="" required>
-                </div>
-
-                <div class="input4">
-                    <h4 class="Text-MOR"> Morada <span class="asterisco">*</span></h4>
-                    <input type="text" class="MOR" placeholder="" required>
-                </div>
-                <h4 class="CO"> *Campos Obrigatórios </h4>
-            </form>
-            <div class="form-container2"> 
-                <div class="payment-option">
-                    <h4 class="multi-text">Multibanco</h4>
-                    <img class="multi-icon" src="../assets/Multibanco.png" alt="Multibanco Icon">
-                </div>
-                <div class="payment-option">
-                    <h4 class="mbway-text">Mbway</h4> 
-                    <img class="mbway-icon" src="../assets/mbway.png" alt="Mbway Icon">
-                </div>
+<div class="container mt-5">
+        <!-- Container da Esquerda - Formulário de Detalhes de Entrega -->
+        <div class="form-container">
+                <h3 class="mb-4">Detalhes de Entrega</h3>
                 <form>
-                    <div>
-                        <button type="submit"> Finalizar Compra </button>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="primeiroNome" class="form-label">Primeiro Nome <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="primeiroNome" placeholder="Primeiro Nome" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ultimoNome" class="form-label">Último Nome <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ultimoNome" placeholder="Último Nome" required>
+                        </div>
                     </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="nif" class="form-label">NIF (Opcional)</label>
+                            <input type="text" class="form-control" id="nif" placeholder="123456789">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefone" class="form-label">Telefone <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="telefone" placeholder="+351 912345678" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="morada" class="form-label">Morada <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="morada" placeholder="Rua, número, cidade" required>
+                    </div>
+                    <small class="text-danger">*Campos Obrigatórios</small>
                 </form>
-                <div class="order-summary">
-                    <div class="item">
-                        <span class="item-name">Motorola razr 2024</span>
-                        <span class="item-price">499.99€</span>
-                    </div>
-                    <div class="item">
-                        <span class="item-name">Custos de Entrega</span>
-                        <span class="item-price">10.00€</span>
-                    </div>
-                    <hr class="divider">
-                    <div class="total">
-                        <span class="total-text">Total</span>
-                        <span class="total-price">509.99€</span>
-                    </div>
+            </div>
+        </div>
+
+        <!-- Container da Direita - Resumo do Pedido -->
+        <div class="summary-container">
+                <h5>Motorola razr 2024</h5>
+                <p>Custos de Entrega</p>
+                <hr>
+                <h4>Total: 509.99€</h4>
+                <div class="mt-3">
+                    <button class="btn btn-outline-secondary w-100 mb-2">Multibanco</button>
+                    <button class="btn btn-outline-secondary w-100">Mbway</button>
                 </div>
+                <button class="btn btn-dark w-100 mt-4">Finalizar Compra</button>
             </div>
         </div>
     </div>
+</div>

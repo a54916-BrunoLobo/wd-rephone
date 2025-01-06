@@ -8,48 +8,6 @@ $this->title = 'RePhone - Catalogo';
 $this->registerCssFile('@web/css/catalogo.css');
 ?>
 
-
-<nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF;">
-        <div class="container-fluid ms-5 ms-lg-5">
-
-            <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <a class="navbar-brand text-black fs-3 ms-2" style="font-weight: bolder" href="../index/index.php">RePhone</a>
-
-            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="../Catalgo/Catalgo.php">Loja</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="#">Recondicionados</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="../Comparar/Comparar.php">Comparar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="../about_us/about_us.php">Sobre nós</a>
-                    </li>
-                </ul>
-            </div>
-
-
-            <div class="d-flex align-items-center" style="font-family: inter;">
-                <a href="../Carrinho/carrinho.php" class="btn d-flex flex-column align-items-center text-black me-4" style="border: none; background: none;">
-                    <i class="bi bi-cart-fill fs-3"></i>
-                    <span>Carrinho</span>
-                </a>
-                <a href="../Perfil/Perfil.php" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                    <i class="bi bi-person-fill fs-3"></i>
-                    <span>Perfil</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-
     <div class="container-fluid py-4">
         <div class="row">
 
@@ -596,8 +554,6 @@ $this->registerCssFile('@web/css/catalogo.css');
                 </div>
             </section>
 
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-
             <script>
                 document.addEventListener('DOMContentLoaded', function() {
                     const priceRange = document.getElementById('priceRange');
@@ -612,38 +568,4 @@ $this->registerCssFile('@web/css/catalogo.css');
     </div>
 
 
-    <footer class="bg-white text-black py-4" style="margin-top:80px;">
-        <div class="container" style="padding-top:10px;">
-            <div class="row">
-                <div class="col-md-3 text-center text-md-start">
-                    <h5 class="fw-bold">REPHONE</h5>
-                    <p style="font-weight:300">© 2024 – 2029</p>
-                    <p style="font-weight:300">All Rights Reserved</p>
-                </div>
-                <div class="col-md-3 text-center">
-                    <h6 class="fw-bold">Links Úteis</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="../about_us/about_us.php" class="text-black text-decoration-none" style="font-weight:300">Sobre nós</a></li>
-                        <li><a href="#" class="text-black text-decoration-none" style="font-weight:300">Comparar</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 text-center">
-                    <h6 class="fw-bold">Info</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="https://en.wikipedia.org/wiki/HTTP_cookie" class="text-black text-decoration-none" style="font-weight:300">O que são cookies?</a></li>
-                        <li><a href="https://www.youtube.com/watch?v=G6TJ7EQU8n4" class="text-black text-decoration-none" style="font-weight:300">Política de Privacidade</a></li>
-                        <li><a href="https://www.youtube.com/watch?v=6X_cC0WbLmI" class="text-black text-decoration-none" style="font-weight:300">Suporte</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 text-center">
-                    <h6 class="fw-bold">Parceiros</h6>
-                    <ul class="list-unstyled">
-                        <li class="text-black text-decoration-none" style="font-weight:300">Lidl</li>
-                        <li class="text-black text-decoration-none" style="font-weight:300">Fly Padel</li>
-                        <li class="text-black text-decoration-none" style="font-weight:300">Kamert</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </footer>
+   
