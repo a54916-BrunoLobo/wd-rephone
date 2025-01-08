@@ -155,3 +155,15 @@ body {
       justify-content: flex-end;
     }
   }
+
+  /* Centralizar mockup para usuários logados */
+.section .mockup-box {
+    margin-top: 30px;
+}
+
+.section h3, .section p {
+    text-align: center;
+}
+
+
+
