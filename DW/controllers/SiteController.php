@@ -9,6 +9,9 @@ use yii\web\Response;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
+use app\models\Users;
+use yii\db\ActiveRecord;
+use yii\web\IdentityInterface;
 
 class SiteController extends Controller
 {
@@ -64,27 +67,26 @@ class SiteController extends Controller
         return $this->render('index');
     }
 
-    /**
-     * Login action.
-     *
-     * @return Response|string
-     */
-    // public function actionLogin()
-    // {
-    //     if (!Yii::$app->user->isGuest) {
-    //         return $this->goHome();
-    //     }
+    public function actionLogin()
+{
+    if (!Yii::$app->user->isGuest) {
+        return $this->goHome();
+    }
 
-    //     $model = new LoginForm();
-    //     if ($model->load(Yii::$app->request->post()) && $model->login()) {
-    //         return $this->goBack();
-    //     }
+    $model = new LoginForm();
 
-    //     $model->password = '';
-    //     return $this->render('login', [
-    //         'model' => $model,
-    //     ]);
-    // }
+    if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+        $user = $model->getUser();
+
+        if ($user) {
+            Yii::$app->user->login($user, 3600 * 24 * 30); // Login por 30 dias
+            return $this->goBack();
+        }
+    }
+
+    return $this->render('login', ['model' => $model]);
+}
+
 
     /**
      * Logout action.
@@ -92,11 +94,13 @@ class SiteController extends Controller
      * @return Response
      */
     public function actionLogout()
-    {
+{
+    if (!Yii::$app->user->isGuest) {
         Yii::$app->user->logout();
-
-        return $this->goHome();
     }
+    return $this->goHome(); // Redireciona para a página inicial
+}
+
 
     /**
      * Displays contact page.
@@ -125,16 +129,24 @@ class SiteController extends Controller
     {
         return $this->render('about');
     }
-
-    public function actionLogin()
-    {
-        return $this->render('login');
-    }
-
+    
     public function actionRegister()
-    {
-        return $this->render('register');
+{
+    $model = new Users();
+
+    if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+        if ($model->save()) {
+            Yii::$app->session->setFlash('success', 'Usuário registrado com sucesso!');
+            return $this->redirect(['site/login']);
+        } else {
+            Yii::$app->session->setFlash('error', 'Erro ao salvar o usuário.');
+        }
     }
+
+    return $this->render('register', ['model' => $model]);
+}
+
+
 
     public function actionPerfil()
     {
@@ -165,4 +177,4 @@ class SiteController extends Controller
     {
         return $this->render('det_tele');
     }
-}
+} 

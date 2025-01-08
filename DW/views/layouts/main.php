@@ -58,11 +58,22 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             </ul>
         </div>
         <div class="d-flex align-items-center session-button" style="font-family: inter">
-            <a href="<?= Yii::$app->urlManager->createUrl(['site/login']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                <i class="bi bi-person fs-3"></i>
-                <span>Iniciar Sessão</span>
-            </a>
-        </div>
+    <?php if (Yii::$app->user->isGuest): ?>
+        <a href="<?= Yii::$app->urlManager->createUrl(['site/login']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+            <i class="bi bi-person fs-3"></i>
+            <span>Iniciar Sessão</span>
+        </a>
+    <?php else: ?>
+        <form method="post" action="<?= Yii::$app->urlManager->createUrl(['site/logout']) ?>" class="d-flex flex-column align-items-center">
+            <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+            <button type="submit" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                <i class="bi bi-box-arrow-right fs-3"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    <?php endif; ?>
+</div>
+
     </div>
 </nav>
 <?php endif; ?>

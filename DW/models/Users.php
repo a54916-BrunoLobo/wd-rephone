@@ -3,81 +3,75 @@
 namespace app\models;
 
 use Yii;
+use yii\db\ActiveRecord;
+use yii\web\IdentityInterface;
 
 /**
- * This is the model class for table "users".
- *
- * @property int $users_id
- * @property string $username
- * @property string $user_pwd
- * @property string $user_mail
- * @property string $user_pnumber
- * @property string $user_city
- * @property string $user_district
- *
- * @property BuyHistory[] $buyHistories
- * @property Phones[] $phones
+ * Modelo para a tabela `users`.
  */
-class Users extends \yii\db\ActiveRecord
+class Users extends ActiveRecord implements IdentityInterface
 {
-    /**
-     * {@inheritdoc}
-     */
+    public $user_pwd; // Campo temporário para capturar senha do formulário
+
     public static function tableName()
     {
         return 'users';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function rules()
     {
         return [
-            [['users_id', 'username', 'user_pwd', 'user_mail', 'user_pnumber', 'user_city', 'user_district'], 'required'],
-            [['users_id'], 'integer'],
-            [['username', 'user_pwd', 'user_mail', 'user_city', 'user_district'], 'string', 'max' => 45],
-            [['user_pnumber'], 'string', 'max' => 9],
-            [['username'], 'unique'],
+            [['username', 'userapelido', 'user_mail', 'user_pwd'], 'required'],
+            [['username', 'userapelido', 'user_mail'], 'string', 'max' => 45],
+            [['user_pwd'], 'string', 'min' => 6],
             [['user_mail'], 'unique'],
-            [['user_pnumber'], 'unique'],
-            [['users_id'], 'unique'],
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function attributeLabels()
+    public function beforeSave($insert)
     {
-        return [
-            'users_id' => 'Users ID',
-            'username' => 'Username',
-            'user_pwd' => 'User Pwd',
-            'user_mail' => 'User Mail',
-            'user_pnumber' => 'User Pnumber',
-            'user_city' => 'User City',
-            'user_district' => 'User District',
-        ];
+        if (parent::beforeSave($insert)) {
+            if (!empty($this->user_pwd)) {
+                // Gerar hash da senha para salvar no banco
+                $this->password_hash = Yii::$app->security->generatePasswordHash($this->user_pwd);
+            }
+            return true;
+        }
+        return false;
     }
 
-    /**
-     * Gets query for [[BuyHistories]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getBuyHistories()
+    public static function findByEmail($email)
     {
-        return $this->hasMany(BuyHistory::class, ['user_id' => 'users_id']);
+        return self::findOne(['user_mail' => $email]);
     }
 
-    /**
-     * Gets query for [[Phones]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPhones()
+    public function validatePassword($password)
     {
-        return $this->hasMany(Phones::class, ['phone_id' => 'phone_id'])->viaTable('buy_history', ['user_id' => 'users_id']);
+        return Yii::$app->security->validatePassword($password, $this->password_hash);
+    }
+
+    public static function findIdentity($id)
+{
+    return static::findOne(['users_id' => $id]);
+}
+
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        return null; // Implementar caso utilize tokens
+    }
+
+    public function getId()
+    {
+        return $this->users_id;
+    }
+
+    public function getAuthKey()
+    {
+        return null;
+    }
+
+    public function validateAuthKey($authKey)
+    {
+        return false;
     }
 }

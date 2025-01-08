@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\widgets\ActiveForm;
 
 $this->title = 'RePhone - Login';
 
@@ -10,23 +11,33 @@ $this->registerCssFile('@web/css/login.css');
 ?>
 
 <div class="login-container text-center">
-    <a class="brand" href="<?= Url::to(['site/index']) ?>">RePhone</a>
-    <h1 class="mb-1" style="font-weight:600;">Login</h1>
-    <div class="mb-2">
-        <img src="<?= Yii::getAlias('@web') ?>/assets/user.png" alt="User Icon" class="user_icon">
+    <h1 class="mb-3" style="font-weight:600;">Login</h1>
+
+    <?php $form = ActiveForm::begin([
+        'id' => 'login-form',
+        'action' => ['site/login'],
+        'method' => 'post',
+    ]); ?>
+
+    <div class="mb-4">
+        <?= $form->field($model, 'user_mail')->input('email', [
+            'placeholder' => 'Email',
+            'class' => 'form-control',
+        ])->label(false) ?>
     </div>
-    <form>
-        <div class="mb-4">
-            <input type="email" class="form-control" id="email" placeholder="Email" required>
-        </div>
-        <div class="mb-4">
-            <input type="password" class="form-control" id="password" placeholder="Palavra-Passe" required>
-        </div>
-        <button type="submit" class="btn btn-primary w-50">Entrar</button>
-    </form>
-    <div class="mt-3" style="font-size: 21px">
-        <small>Não tem uma Conta? 
-            <a href="<?= Url::to(['site/register']) ?>">Criar Conta.</a>
-        </small>
+
+    <div class="mb-4">
+        <?= $form->field($model, 'user_pwd')->passwordInput([
+            'placeholder' => 'Senha',
+            'class' => 'form-control',
+        ])->label(false) ?>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-50">Entrar</button>
+
+    <?php ActiveForm::end(); ?>
+
+    <div class="mt-3">
+        <small>Não tem uma conta? <a href="<?= \yii\helpers\Url::to(['site/register']) ?>">Registre-se agora.</a></small>
     </div>
 </div>
