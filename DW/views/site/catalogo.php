@@ -566,6 +566,3 @@ $this->registerCssFile('@web/css/catalogo.css');
             </script>
         </div>
     </div>
-
-
-   

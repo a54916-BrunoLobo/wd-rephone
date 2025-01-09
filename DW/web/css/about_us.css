@@ -92,4 +92,18 @@ main {
       flex-direction: row;
       justify-content: flex-end;
     }
+    
+    .img-fluid {
+      max-width: 100%;
+      height: auto;
+  }
+  
+  .rounded {
+      border-radius: 8px;
+  }
+  
+  .shadow {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
   }

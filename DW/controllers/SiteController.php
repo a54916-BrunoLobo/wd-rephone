@@ -10,6 +10,8 @@ use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
 use app\models\Users;
+use app\models\Carrinho;
+use app\models\Phones;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
 
@@ -155,7 +157,10 @@ class SiteController extends Controller
 
     public function actionCatalogo()
     {
-        return $this->render('catalogo');
+        $phonesModel = new Phones();  // Cria uma instância do modelo Phones
+        $products = $phonesModel->getProducts();  // Obtém todos os produtos da base de dados
+
+        return $this->render('catalogo', ['products' => $products]);  // Passa os dados dos produtos para a view
     }
 
     public function actionCarrinho()
@@ -177,4 +182,6 @@ class SiteController extends Controller
     {
         return $this->render('det_tele');
     }
+
+
 } 

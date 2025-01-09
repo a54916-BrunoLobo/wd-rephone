@@ -82,15 +82,15 @@ class Phones extends \yii\db\ActiveRecord
         ];
     }
 
-    /**
-     * Gets query for [[BuyHistories]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getBuyHistories()
-    {
-        return $this->hasMany(BuyHistory::class, ['phone_id' => 'phone_id']);
-    }
+    // /**
+    //  * Gets query for [[BuyHistories]].
+    //  *
+    //  * @return \yii\db\ActiveQuery
+    //  */
+    // public function getBuyHistories()
+    // {
+    //     return $this->hasMany(BuyHistory::class, ['phone_id' => 'phone_id']);
+    // }
 
     /**
      * Gets query for [[Color]].
@@ -140,5 +140,11 @@ class Phones extends \yii\db\ActiveRecord
     public function getUsers()
     {
         return $this->hasMany(Users::class, ['users_id' => 'user_id'])->viaTable('buy_history', ['phone_id' => 'phone_id']);
+    }
+
+    public function getProducts()
+    {
+        $products = Phones::find()->all();  // Busca todos os registros da tabela 'phones'
+        return $products;
     }
 }

@@ -17,7 +17,7 @@ $isLoggedIn = !Yii::$app->user->isGuest;
                 <?php if (!$isLoggedIn): ?>
                     <!-- Conteúdo para usuários deslogados -->
                     <div class="col-md-6 text-center">
-                        <div class="mockup-box mx-auto"></div>
+                    <img src="<?=\yii\helpers\Url::to('@web/assets/phones.jpg') ?>" class="img-fluid mx-auto mt-4" style="width: 500px; height: 300px; border-radius: 8px; border: 1px solid black;">
                     </div>
                     <div class="col-md-6 text-center">
                         <h3 class="mb-3 mt-3">Preparado para começar?</h3>
@@ -38,7 +38,7 @@ $isLoggedIn = !Yii::$app->user->isGuest;
                             Aqui você pode acompanhar suas compras e explorar os melhores produtos.
                         </p>
                         <!-- Mockup Box (Imagem maior) -->
-                        <div class="mockup-box mx-auto" style="width: 150%; max-width: 1000px; height: 500px;"></div>
+                        <img src="<?=\yii\helpers\Url::to('@web/assets/phones.jpg') ?>" class="img-fluid mx-auto mt-4" style="width: 1000px; height: 500px; border-radius: 8px; border: 1px solid black;">
                     </div>
                 <?php endif; ?>
             </div>
@@ -73,18 +73,50 @@ $isLoggedIn = !Yii::$app->user->isGuest;
         </div>
         <div class="row text-center">
             <!-- Cards grandes -->
-            <?php for ($i = 0; $i < 4; $i++): ?>
-                <div class="col-6 mb-4">
-                    <div class="card shadow-sm">
-                        <a href="#" class="stretched-link">
-                            <div class="mockup-large mx-auto mt-4"></div>
-                            <div class="card-body">
-                                <h6 class="card-title">Económicos</h6>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            <?php endfor; ?>
+            <div class="col-6 mb-4">
+    <div class="card shadow-sm">
+        <a href="#" class="stretched-link">
+            <img src="<?=\yii\helpers\Url::to('@web/assets/lowprice.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
+            <div class="card-body">
+                <h6 class="card-title">Económicos</h6>
+            </div>
+        </a>
+    </div>
+</div>
+
+
+<div class="col-6 mb-4">
+    <div class="card shadow-sm">
+        <a href="#" class="stretched-link">
+        <img src="<?=\yii\helpers\Url::to('@web/assets/recent.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
+            <div class="card-body">
+                <h6 class="card-title">Últimos Lançamentos</h6>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="col-6 mb-4">
+    <div class="card shadow-sm">
+        <a href="#" class="stretched-link">
+        <img src="<?=\yii\helpers\Url::to('@web/assets/best.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
+            <div class="card-body">
+                <h6 class="card-title">Topo de Gama</h6>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="col-6 mb-4">
+    <div class="card shadow-sm">
+        <a href="#" class="stretched-link">
+        <img src="<?=\yii\helpers\Url::to('@web/assets/bseller.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
+            <div class="card-body">
+                <h6 class="card-title">Mais Vendidos</h6>
+            </div>
+        </a>
+    </div>
+</div>
         </div>
     </div>
 </main>
