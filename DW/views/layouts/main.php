@@ -64,6 +64,10 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             <span>Iniciar Sessão</span>
         </a>
     <?php else: ?>
+        <a href="<?= Yii::$app->urlManager->createUrl(['site/carrinho']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+            <i class="bi bi-cart fs-3"></i>
+            <span>Carrinho</span>
+        </a>
         <form method="post" action="<?= Yii::$app->urlManager->createUrl(['site/logout']) ?>" class="d-flex flex-column align-items-center">
             <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
             <button type="submit" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
