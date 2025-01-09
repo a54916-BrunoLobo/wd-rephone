@@ -158,12 +158,12 @@ class SiteController extends Controller
     public function actionCatalogo()
 {
     $query = Phones::find()
-        ->joinWith(['ram', 'storage', 'condition', 'color']); // Relaciona as tabelas auxiliares
+        ->joinWith(['color', 'condition', 'ram', 'storage']); // Relaciona tabelas auxiliares
 
     // Filtro de Preço
     $price = Yii::$app->request->get('price');
     if (!empty($price)) {
-        $query->andWhere(['<=', 'phone_price', $price]);
+        $query->andWhere(['<=', 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
     }
 
     // Filtro de RAM
@@ -178,7 +178,7 @@ class SiteController extends Controller
         $query->andWhere(['IN', 'storage.storage_name', $storages]);
     }
 
-    // Filtro de Condição
+    // Filtro de Estado (Bateria ou Condição Geral)
     $conditions = Yii::$app->request->get('condition');
     if (!empty($conditions)) {
         $query->andWhere(['IN', 'condition.condition_name', $conditions]);
@@ -190,10 +190,23 @@ class SiteController extends Controller
         $query->andWhere(['IN', 'color.color_name', $colors]);
     }
 
+    // Filtro de Câmera Principal
+    $cameraOptions = Yii::$app->request->get('camera');
+    if (!empty($cameraOptions)) {
+        $query->andWhere(['IN', 'phone_pcamera', $cameraOptions]);
+    }
+
+    // Filtro de Bateria
+    $batteryStates = Yii::$app->request->get('battery');
+    if (!empty($batteryStates)) {
+        $query->andWhere(['IN', 'phone_battery', $batteryStates]);
+    }
+
     $phones = $query->all();
 
     return $this->render('catalogo', ['phones' => $phones]);
 }
+
 
 
     public function actionCarrinho()

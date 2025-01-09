@@ -11,7 +11,7 @@ $this->registerCssFile('@web/css/catalogo.css');
     <div class="container-fluid py-4">
         <div class="row">
 
-        <aside class="col-lg-3 col-md-4 mb-4 overflow-auto">
+            <aside class="col-lg-3 col-md-4 mb-4 overflow-auto">
     <div class="filters bg-light p-3 rounded shadow-sm">
         <h5>Filtros</h5>
         <?= Html::beginForm(['site/catalogo'], 'get', ['class' => 'filter-form']) ?>
@@ -74,6 +74,86 @@ $this->registerCssFile('@web/css/catalogo.css');
                         </div>
                     </div>
                 </div>
+                <div class="accordion-item">
+    <h6 class="accordion-header" id="headingBattery">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBattery">
+            Bateria
+        </button>
+    </h6>
+    <div id="collapseBattery" class="accordion-collapse collapse">
+        <div class="accordion-body">
+            <?php
+            $batteryStates = ['Excelente', 'Bom', 'Satisfatório'];
+            foreach ($batteryStates as $state): ?>
+                <div class="form-check mb-2">
+                    <input class="form-check-input custom-checkbox" type="checkbox" id="battery<?= $state ?>" name="battery[]" value="<?= $state ?>" <?= in_array($state, (array) Yii::$app->request->get('battery', [])) ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="battery<?= $state ?>"><?= $state ?></label>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+
+<div class="accordion-item">
+    <h6 class="accordion-header" id="headingColor">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseColor">
+            Cor
+        </button>
+    </h6>
+    <div id="collapseColor" class="accordion-collapse collapse">
+        <div class="accordion-body">
+            <?php
+            $availableColors = ['Preto', 'Branco', 'Vermelho', 'Azul', 'Verde'];
+            foreach ($availableColors as $color): ?>
+                <div class="form-check mb-2">
+                    <input class="form-check-input custom-checkbox" type="checkbox" id="color<?= $color ?>" name="color[]" value="<?= $color ?>" <?= in_array($color, (array) Yii::$app->request->get('color', [])) ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="color<?= $color ?>"><?= $color ?></label>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+
+<div class="accordion-item">
+    <h6 class="accordion-header" id="headingCamera">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCamera">
+            Câmara (MP)
+        </button>
+    </h6>
+    <div id="collapseCamera" class="accordion-collapse collapse">
+        <div class="accordion-body">
+            <?php
+            $cameraOptions = ['12MP', '24MP', '48MP', '64MP', '108MP'];
+            foreach ($cameraOptions as $option): ?>
+                <div class="form-check mb-2">
+                    <input class="form-check-input custom-checkbox" type="checkbox" id="camera<?= $option ?>" name="camera[]" value="<?= $option ?>" <?= in_array($option, (array) Yii::$app->request->get('camera', [])) ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="camera<?= $option ?>"><?= $option ?></label>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+
+<div class="accordion-item">
+    <h6 class="accordion-header" id="headingCondition">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCondition">
+            Estado
+        </button>
+    </h6>
+    <div id="collapseCondition" class="accordion-collapse collapse">
+        <div class="accordion-body">
+            <?php
+            $conditions = ['Excelente', 'Bom', 'Satisfatório'];
+            foreach ($conditions as $condition): ?>
+                <div class="form-check mb-2">
+                    <input class="form-check-input custom-checkbox" type="checkbox" id="condition<?= $condition ?>" name="condition[]" value="<?= $condition ?>" <?= in_array($condition, (array) Yii::$app->request->get('condition', [])) ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="condition<?= $condition ?>"><?= $condition ?></label>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+
             </div>
             <button type="submit" class="btn btn-primary mt-3 w-100">Aplicar Filtros</button>
         <?= Html::endForm() ?>
