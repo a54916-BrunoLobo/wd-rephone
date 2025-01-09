@@ -156,12 +156,45 @@ class SiteController extends Controller
     }
 
     public function actionCatalogo()
-    {
-        $phonesModel = new Phones();  // Cria uma instância do modelo Phones
-        $products = $phonesModel->getProducts();  // Obtém todos os produtos da base de dados
+{
+    $query = Phones::find()
+        ->joinWith(['ram', 'storage', 'condition', 'color']); // Relaciona as tabelas auxiliares
 
-        return $this->render('catalogo', ['products' => $products]);  // Passa os dados dos produtos para a view
+    // Filtro de Preço
+    $price = Yii::$app->request->get('price');
+    if (!empty($price)) {
+        $query->andWhere(['<=', 'phone_price', $price]);
     }
+
+    // Filtro de RAM
+    $rams = Yii::$app->request->get('ram');
+    if (!empty($rams)) {
+        $query->andWhere(['IN', 'ram.ram_name', $rams]);
+    }
+
+    // Filtro de Armazenamento
+    $storages = Yii::$app->request->get('storage');
+    if (!empty($storages)) {
+        $query->andWhere(['IN', 'storage.storage_name', $storages]);
+    }
+
+    // Filtro de Condição
+    $conditions = Yii::$app->request->get('condition');
+    if (!empty($conditions)) {
+        $query->andWhere(['IN', 'condition.condition_name', $conditions]);
+    }
+
+    // Filtro de Cor
+    $colors = Yii::$app->request->get('color');
+    if (!empty($colors)) {
+        $query->andWhere(['IN', 'color.color_name', $colors]);
+    }
+
+    $phones = $query->all();
+
+    return $this->render('catalogo', ['phones' => $phones]);
+}
+
 
     public function actionCarrinho()
     {

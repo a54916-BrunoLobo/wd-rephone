@@ -143,8 +143,8 @@ class Phones extends \yii\db\ActiveRecord
     }
 
     public function getProducts()
-    {
-        $products = Phones::find()->all();  // Busca todos os registros da tabela 'phones'
-        return $products;
-    }
+{
+    return Phones::find()->all(); // Obtém todos os registros da tabela 'phones'
+}
+
 }
