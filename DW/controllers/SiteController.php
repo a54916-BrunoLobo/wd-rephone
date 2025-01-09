@@ -150,11 +150,6 @@ class SiteController extends Controller
 
 
 
-    public function actionPerfil()
-    {
-        return $this->render('perfil');
-    }
-
     public function actionCatalogo()
 {
     $query = Phones::find()
@@ -217,4 +212,18 @@ class SiteController extends Controller
     }
 
 
+    public function actionPerfil()
+{
+    $user = Users::findOne(Yii::$app->user->id); // Carrega o utilizador autenticado
+
+    if (Yii::$app->request->isPost && $user->load(Yii::$app->request->post()) && $user->validate()) {
+        if ($user->save()) {
+            Yii::$app->session->setFlash('success', 'Perfil atualizado com sucesso.');
+        } else {
+            Yii::$app->session->setFlash('error', 'Erro ao atualizar o perfil.');
+        }
+    }
+
+    return $this->render('perfil', ['user' => $user]);
+}
 } 
