@@ -17,7 +17,6 @@ $this->registerCssFile('@web/css/carrinho.css');
     </div>
 </div>
 
-
 <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="row w-100 justify-content-center">
         <div class="col-lg-8 mb-4">
@@ -58,37 +57,51 @@ $this->registerCssFile('@web/css/carrinho.css');
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h2 class="fs-5 fw-bold mb-4">Resumo do Pedido</h2>
-                    <ul class="list-group mb-3">
-                        <?php
-                        $total = 0;
-                        foreach ($cartItems as $item):
-                            $total += $item->phone->phone_price * $item->quantidade;
-                        ?>
+                    <?php if (!empty($cartItems)): ?>
+                        <ul class="list-group mb-3">
+                            <?php
+                            $total = 0;
+                            foreach ($cartItems as $item):
+                                $total += $item->phone->phone_price * $item->quantidade;
+                            ?>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span><?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?></span>
+                                    <span><?= Html::encode($item->phone->phone_price * $item->quantidade) ?>€</span>
+                                </li>
+                            <?php endforeach; ?>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <span><?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?></span>
-                                <span><?= Html::encode($item->phone->phone_price * $item->quantidade) ?>€</span>
+                                <span>Custos de Entrega</span>
+                                <span>10.00€</span>
                             </li>
+                        </ul>
+                        <div class="d-flex justify-content-between fw-bold fs-5">
+                            <span>Total</span>
+                            <span><?= Html::encode($total + 10) ?>€</span>
+                        </div>
+                        <?= Html::beginForm(['site/det_ent'], 'post') ?>
+                        <?php foreach ($cartItems as $item): ?>
+                            <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][name]', $item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
+                            <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][price]', $item->phone->phone_price) ?>
+                            <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][quantity]', $item->quantidade) ?>
                         <?php endforeach; ?>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Custos de Entrega</span>
-                            <span>10.00€</span>
-                        </li>
-                    </ul>
-                    <div class="d-flex justify-content-between fw-bold fs-5">
-                        <span>Total</span>
-                        <span><?= Html::encode($total + 10) ?>€</span>
-                    </div>
-                    <?= Html::beginForm(['site/det_ent'], 'post') ?>
-    <?php foreach ($cartItems as $item): ?>
-        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][name]', $item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
-        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][price]', $item->phone->phone_price) ?>
-        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][quantity]', $item->quantidade) ?>
-    <?php endforeach; ?>
-    <button type="submit" class="btn btn-dark w-100 mt-4">Ir para Compra</button>
-<?= Html::endForm() ?>
-
+                        <button type="submit" class="btn btn-dark w-100 mt-4">Ir para Compra</button>
+                        <?= Html::endForm() ?>
+                    <?php else: ?>
+                        <p class="text-muted text-center">Adicione produtos ao carrinho para continuar.</p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    document.getElementById("proceedToCheckoutBtn")?.addEventListener("click", function() {
+        const cartIsEmpty = <?= empty($cartItems) ? 'true' : 'false' ?>;
+        if (cartIsEmpty) {
+            alert("Seu carrinho está vazio. Adicione produtos para continuar.");
+        } else {
+            document.getElementById("proceedToCheckoutForm").submit();
+        }
+    });
+</script>

@@ -6,6 +6,12 @@ use yii\helpers\Url;
 $this->title = 'RePhone - DetalhesEntrega';
 $this->registerCssFile('@web/css/det_ent.css');
 $this->registerCssFile('@web/css/global.css');
+
+$cartItems = Yii::$app->request->post('cart_items', []); // Receber os itens do carrinho
+$total = 0; // Calcular o total
+foreach ($cartItems as $item) {
+    $total += $item['price'] * $item['quantity'];
+}
 ?>
 
 <div class="container-fluid bg-white shadow-sm fixed-top">
@@ -59,10 +65,12 @@ $this->registerCssFile('@web/css/global.css');
         <div class="card-body">
             <h5>Resumo do Pedido</h5>
             <ul class="list-group mb-3">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>Motorola razr 2024</span>
-                    <span>499.99€</span>
-                </li>
+                <?php foreach ($cartItems as $item): ?>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><?= Html::encode($item['name']) ?> (x<?= Html::encode($item['quantity']) ?>)</span>
+                        <span><?= Html::encode($item['price'] * $item['quantity']) ?>€</span>
+                    </li>
+                <?php endforeach; ?>
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <span>Custos de Entrega</span>
                     <span>10.00€</span>
@@ -70,11 +78,11 @@ $this->registerCssFile('@web/css/global.css');
             </ul>
             <div class="d-flex justify-content-between fw-bold fs-5">
                 <span>Total</span>
-                <span>509.99€</span>
+                <span><?= Html::encode($total + 10) ?>€</span>
             </div>
             <div class="mt-3">
-                <button class="btn btn-outline-secondary w-100 mb-2">Multibanco</button>
-                <button class="btn btn-outline-secondary w-100">Mbway</button>
+                <button class="btn btn-outline-secondary w-100 mb-2 payment-method" id="multibanco" onclick="selectPayment('Multibanco')">Multibanco</button>
+                <button class="btn btn-outline-secondary w-100 payment-method" id="mbway" onclick="selectPayment('Mbway')">Mbway</button>
             </div>
             <button class="btn btn-dark w-100 mt-4" id="finalizarCompraBtn">Finalizar Compra</button>
         </div>
@@ -82,6 +90,26 @@ $this->registerCssFile('@web/css/global.css');
 </div>
 
 <script>
+let selectedPaymentMethod = null;
+
+function selectPayment(method) {
+    selectedPaymentMethod = method;
+    const buttons = document.querySelectorAll(".payment-method");
+
+    buttons.forEach(button => {
+        button.classList.remove("btn-dark");
+        button.classList.add("btn-outline-secondary");
+    });
+
+    if (method === "Multibanco") {
+        document.getElementById("multibanco").classList.remove("btn-outline-secondary");
+        document.getElementById("multibanco").classList.add("btn-dark");
+    } else if (method === "Mbway") {
+        document.getElementById("mbway").classList.remove("btn-outline-secondary");
+        document.getElementById("mbway").classList.add("btn-dark");
+    }
+}
+
 document.getElementById("finalizarCompraBtn").addEventListener("click", function (event) {
     const form = document.getElementById("deliveryForm");
 
@@ -99,17 +127,14 @@ document.getElementById("finalizarCompraBtn").addEventListener("click", function
     if (!primeiroNome) errors.push("O campo 'Primeiro Nome' é obrigatório.");
     if (!ultimoNome) errors.push("O campo 'Último Nome' é obrigatório.");
     if (!email || !/\S+@\S+\.\S+/.test(email)) errors.push("Por favor, insira um e-mail válido.");
-    if (!telefone) {
-        errors.push("O campo 'Telefone' é obrigatório.");
-    } else if (!/^9\d{8}$/.test(telefone)) {
-        errors.push("O campo 'Telefone' deve começar com 9 e conter exatamente 9 dígitos.");
-    }
+    if (!telefone || !/^9\d{8}$/.test(telefone)) errors.push("O campo 'Telefone' deve começar com 9 e conter exatamente 9 dígitos.");
     if (nif && !/^\d{9}$/.test(nif)) errors.push("O campo 'NIF' deve conter exatamente 9 dígitos (se preenchido).");
     if (!morada) errors.push("O campo 'Morada' é obrigatório.");
+    if (!selectedPaymentMethod) errors.push("Selecione o modo de pagamento.");
 
     if (errors.length > 0) {
-        event.preventDefault(); // Impede o envio do formulário
-        alert(errors.join("\n")); // Exibe o alerta com os erros
+        event.preventDefault();
+        alert(errors.join("\n"));
     } else {
         // Redirecionar para finalizar compra
         window.location.href = "<?= Url::to(['site/finalizar-compra']) ?>";

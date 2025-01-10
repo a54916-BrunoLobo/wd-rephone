@@ -387,4 +387,33 @@ public function actionComparar()
         // Caso o salvamento do arquivo falhe
         return ['success' => false, 'message' => 'Erro ao salvar o arquivo no servidor.'];
     }
+    
+    public function actionRemoveFromCart()
+{
+    if (Yii::$app->user->isGuest) {
+        return $this->redirect(['site/login']);
+    }
+
+    $cartId = Yii::$app->request->post('cart_id'); // ID do item no carrinho
+    $userId = Yii::$app->user->id; // ID do usuário autenticado
+
+    // Encontrar o item do carrinho
+    $cartItem = Carrinho::findOne(['carrinho_id' => $cartId, 'users_id' => $userId]);
+
+    if ($cartItem) {
+        if ($cartItem->quantidade > 1) {
+            // Reduzir a quantidade em 1
+            $cartItem->quantidade -= 1;
+            $cartItem->save();
+        } else {
+            // Se a quantidade for 1, remove o item do carrinho
+            $cartItem->delete();
+        }
+    } else {
+        Yii::$app->session->setFlash('error', 'Produto não encontrado no carrinho.');
+    }
+
+    return $this->redirect(['site/carrinho']);
+}
+
 }
