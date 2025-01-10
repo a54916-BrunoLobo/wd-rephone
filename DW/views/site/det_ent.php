@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = 'RePhone - DetalhesEntrega';
+$this->title = 'RePhone - Detalhes de Entrega';
 $this->registerCssFile('@web/css/det_ent.css');
 $this->registerCssFile('@web/css/global.css');
 
@@ -23,9 +23,9 @@ foreach ($cartItems as $item) {
     </div>
 </div>
 
-<div class="container d-flex justify-content-between align-items-start vh-100">
+<div class="container-wrapper">
     <!-- Formulário de Detalhes de Entrega -->
-    <div class="form-container col-lg-8 mb-4">
+    <div class="form-container">
         <h3 class="mb-4">Detalhes de Entrega</h3>
         <form id="deliveryForm">
             <div class="row mb-3">
@@ -61,7 +61,7 @@ foreach ($cartItems as $item) {
     </div>
 
     <!-- Resumo do Pedido -->
-    <div class="summary-container col-lg-4 align-self-start">
+    <div class="summary-container">
         <div class="card-body">
             <h5>Resumo do Pedido</h5>
             <ul class="list-group mb-3">
@@ -88,6 +88,7 @@ foreach ($cartItems as $item) {
         </div>
     </div>
 </div>
+
 
 <script>
 let selectedPaymentMethod = null;
@@ -123,7 +124,6 @@ document.getElementById("finalizarCompraBtn").addEventListener("click", function
 
     let errors = [];
 
-    // Validar Campos Obrigatórios
     if (!primeiroNome) errors.push("O campo 'Primeiro Nome' é obrigatório.");
     if (!ultimoNome) errors.push("O campo 'Último Nome' é obrigatório.");
     if (!email || !/\S+@\S+\.\S+/.test(email)) errors.push("Por favor, insira um e-mail válido.");
@@ -136,7 +136,6 @@ document.getElementById("finalizarCompraBtn").addEventListener("click", function
         event.preventDefault();
         alert(errors.join("\n"));
     } else {
-        // Redirecionar para finalizar compra
         window.location.href = "<?= Url::to(['site/finalizar-compra']) ?>";
     }
 });

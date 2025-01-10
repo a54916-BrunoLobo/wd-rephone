@@ -479,5 +479,18 @@ public function actionDet_tele($id)
     return $this->render('edit_phone', ['phone' => $phone]);
 }
 
+public function actionDet_ent()
+{
+    $cartItems = Yii::$app->request->post('cart_items', []);
+
+    if (empty($cartItems)) {
+        Yii::$app->session->setFlash('error', 'Seu carrinho está vazio ou houve um erro ao processar os itens.');
+        return $this->redirect(['site/carrinho']);
+    }
+
+    // Lógica para processar os itens e exibir a página de detalhes de entrega
+    return $this->render('det_ent', ['cartItems' => $cartItems]);
+}
+
 
 }

@@ -26,26 +26,29 @@ $this->registerCssFile('@web/css/carrinho.css');
                     <?php if (!empty($cartItems)): ?>
                         <?php foreach ($cartItems as $item): ?>
                             <div class="col-lg-4 col-md-6 col-sm-6">
-                                <div class="card h-100 shadow-sm d-flex flex-column">
-                                    <div class="position-relative">
-                                        <img src="<?= $item->phone->phone_image ?? 'https://via.placeholder.com/200' ?>" class="card-img-top p-3" alt="Product Image">
-                                    </div>
-                                    <div class="card-body text-center d-flex flex-column">
-                                        <p class="card-title small fw-semibold mb-2">
-                                            <?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
-                                        </p>
-                                        <h5 class="fw-bold text-dark mb-4"><?= Html::encode($item->phone->phone_price) ?>€</h5>
-                                        <p>Quantidade: <?= $item->quantidade ?></p>
-                                        <div class="d-flex justify-content-end mt-auto">
-                                            <?= Html::beginForm(['site/remove-from-cart'], 'post') ?>
-                                            <?= Html::hiddenInput('cart_id', $item->carrinho_id) ?>
-                                            <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
-                                            <button type="submit" class="text-danger small fw-bold btn btn-link remover-link">Remover</button>
-                                            <?= Html::endForm() ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+    <div class="card h-100 shadow-sm d-flex flex-column">
+        <div class="position-relative">
+            <img src="<?= Url::to('@web/' . $item->phone->phone_image) ?>" 
+                 class="card-img-top p-3" 
+                 alt="<?= Html::encode($item->phone->phone_model) ?>">
+        </div>
+        <div class="card-body text-center d-flex flex-column">
+            <p class="card-title small fw-semibold mb-2">
+                <?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
+            </p>
+            <h5 class="fw-bold text-dark mb-4"><?= Html::encode($item->phone->phone_price) ?>€</h5>
+            <p>Quantidade: <?= $item->quantidade ?></p>
+            <div class="d-flex justify-content-end mt-auto">
+                <?= Html::beginForm(['site/remove-from-cart'], 'post') ?>
+                <?= Html::hiddenInput('cart_id', $item->carrinho_id) ?>
+                <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+                <button type="submit" class="text-danger small fw-bold btn btn-link remover-link">Remover</button>
+                <?= Html::endForm() ?>
+            </div>
+        </div>
+    </div>
+</div>
+
                         <?php endforeach; ?>
                     <?php else: ?>
                         <p class="text-muted text-center">Seu carrinho está vazio.</p>

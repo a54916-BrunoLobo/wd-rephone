@@ -3,16 +3,19 @@ body, html {
     background-color: #e0e0e0;
     margin: 0;
     padding: 0;
+    height: 100%;
+    overflow: hidden; /* Remove o scroll */
 }
 
-.container {
+.container-wrapper {
     display: flex;
-    justify-content: space-between; /* Alinha os containers lado a lado */
-    align-items: flex-start; /* Alinha os containers no topo */
-    gap: 20px; /* Reduz o espaçamento entre os containers */
-    padding: 20px; /* Ajusta o padding geral */
+    justify-content: space-around; /* Garante espaço entre os blocos */
+    align-items: center; /* Centraliza os blocos verticalmente */
+    height: calc(100vh - 70px); /* Altura ajustada considerando o cabeçalho */
     max-width: 1200px;
     margin: auto;
+    padding: 20px;
+    gap: 30px; /* Espaçamento entre os blocos */
 }
 
 .form-container {
@@ -20,7 +23,9 @@ body, html {
     border-radius: 8px;
     padding: 30px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 65%; /* Ocupa 65% da largura */
+    flex: 0 1 65%; /* Largura responsiva */
+    max-height: 90%; /* Limita a altura */
+    overflow-y: auto; /* Adiciona rolagem interna se necessário */
 }
 
 .summary-container {
@@ -28,22 +33,23 @@ body, html {
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 30%; /* Ocupa 30% da largura */
+    flex: 0 1 30%; /* Largura responsiva */
     text-align: center;
+    max-height: 90%; /* Limita a altura */
+    overflow-y: auto; /* Adiciona rolagem interna se necessário */
 }
 
-/* Ajuste adicional para telas menores */
+/* Ajustes para telas menores */
 @media (max-width: 768px) {
-    .container {
-        flex-direction: column; /* Empilha os containers verticalmente */
-        gap: 10px; /* Reduz o espaçamento entre os containers */
+    .container-wrapper {
+        flex-direction: column; /* Empilha os elementos */
+        gap: 20px; /* Reduz o espaçamento entre os blocos */
     }
 
     .form-container, .summary-container {
-        width: 100%; /* Containers ocupam toda a largura */
+        width: 100%; /* Alinha largura total */
     }
 }
-
 
 
 /* Estilos para os campos de entrada */
