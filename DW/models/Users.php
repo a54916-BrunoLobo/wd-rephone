@@ -2,13 +2,12 @@
 
 namespace app\models;
 
+namespace app\models;
+
 use Yii;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
 
-/**
- * Modelo para a tabela `users`.
- */
 class Users extends ActiveRecord implements IdentityInterface
 {
     public $user_pwd; // Campo temporário para capturar senha do formulário
@@ -21,18 +20,31 @@ class Users extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'userapelido', 'user_mail', 'user_pwd'], 'required'],
-            [['username', 'userapelido', 'user_mail'], 'string', 'max' => 45],
-            [['user_pwd'], 'string', 'min' => 6],
-            [['user_mail'], 'unique'],
+            [['username', 'userapelido', 'user_mail'], 'required'], // Sempre obrigatório
+            ['user_mail', 'email'], // Validar formato do e-mail
+            ['user_mail', 'unique'], // Garantir e-mails únicos
+    
+            // Regras para 'user_pwd'
+            ['user_pwd', 'required', 'on' => 'register', 'message' => 'Por favor, insira uma senha.'], // Obrigatório no registro
+            ['user_pwd', 'string', 'min' => 6], // Senha deve ter pelo menos 6 caracteres (sempre)
         ];
     }
+    
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        $scenarios['register'] = ['username', 'userapelido', 'user_mail', 'user_pwd'];
+        $scenarios['update'] = ['username', 'userapelido', 'user_mail', 'user_pwd']; // Senha opcional
+        return $scenarios;
+    }
+    
+    
 
     public function beforeSave($insert)
     {
         if (parent::beforeSave($insert)) {
+            // Apenas gerar o hash da senha se a senha estiver preenchida
             if (!empty($this->user_pwd)) {
-                // Gerar hash da senha para salvar no banco
                 $this->password_hash = Yii::$app->security->generatePasswordHash($this->user_pwd);
             }
             return true;
@@ -47,8 +59,10 @@ class Users extends ActiveRecord implements IdentityInterface
 
     public function validatePassword($password)
     {
+        Yii::info("Validando senha: " . $password, __METHOD__);
         return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
+    
 
     public static function findIdentity($id)
 {
@@ -74,4 +88,5 @@ class Users extends ActiveRecord implements IdentityInterface
     {
         return false;
     }
+    
 }
