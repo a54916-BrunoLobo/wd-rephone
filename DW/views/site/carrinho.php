@@ -11,11 +11,12 @@ $this->registerCssFile('@web/css/carrinho.css');
 <div class="container-fluid bg-white shadow-sm fixed-top">
     <div class="d-flex justify-content-between align-items-center p-3">
         <h1 class="fs-5 fw-bold m-0">
-            <a href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>" class="text-dark text-decoration-none">&lt; Voltar</a>
+            <a href="javascript:window.history.length > 1 ? history.back() : '<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>'" class="text-dark text-decoration-none">&lt; Voltar</a>
         </h1>
-        <h1 class="fs-4 fw-bold m-0">RePhone</h1>
+        <a href="<?= Yii::$app->homeUrl ?>" class="navbar-brand text-black fs-4 fw-bold m-0 text-decoration-none" style="font-weight: bolder;">RePhone</a>
     </div>
 </div>
+
 
 <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="row w-100 justify-content-center">

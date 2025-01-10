@@ -37,56 +37,57 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php $this->beginBody() ?>
 
     <?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register', 'carrinho', 'det_ent'])): ?>
-        <nav class="navbar navbar-expand-lg py-2" style="background-color:#FFFFFF; margin-bottom:-40px">
-            <div class="container-fluid ms-4 ms-lg-5">
-                <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <a class="navbar-brand text-black fs-3 ms-2" style="font-weight: bolder;" href="<?= Yii::$app->homeUrl ?>">RePhone</a>
-                <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>">Loja</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="#">Recondicionados</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/comparar']) ?>">Comparar</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/about']) ?>">Sobre nós</a>
-                        </li>
-                    </ul>
-                </div>
+        <nav class="navbar navbar-expand-lg py-2 shadow-sm" style="background-color:#FFFFFF; margin-bottom:-40px">
+    <div class="container-fluid ms-4 ms-lg-5">
+        <button class="navbar-toggler text-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border:none;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand text-black fs-3 ms-2" style="font-weight: bolder;" href="<?= Yii::$app->homeUrl ?>">RePhone</a>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>">Loja</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="#">Recondicionados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/comparar']) ?>">Comparar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/about']) ?>">Sobre nós</a>
+                </li>
+            </ul>
+        </div>
 
-                <div class="d-flex align-items-center session-button" style="font-family: inter">
-                    <?php if (Yii::$app->user->isGuest): ?>
-                        <a href="<?= Yii::$app->urlManager->createUrl(['site/login']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                            <i class="bi bi-person-plus fs-3"></i>
-                            <span>Iniciar Sessão</span>
-                        </a>
-                    <?php else: ?>
-                        <a href="<?= Yii::$app->urlManager->createUrl(['site/perfil']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                            <i class="bi bi-person fs-3"></i>
-                            <span>Perfil</span>
-                        </a>
-                        <a href="<?= Yii::$app->urlManager->createUrl(['site/carrinho']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                            <i class="bi bi-cart fs-3"></i>
-                            <span>Carrinho</span>
-                        </a>
-                        <form method="post" action="<?= Yii::$app->urlManager->createUrl(['site/logout']) ?>" class="d-flex flex-column align-items-center">
-                            <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
-                            <button type="submit" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
-                                <i class="bi bi-box-arrow-right fs-3"></i>
-                                <span>Logout</span>
-                            </button>
-                        </form>
-                    <?php endif; ?>
-                </div>
+        <div class="d-flex align-items-center session-button" style="font-family: inter">
+            <?php if (Yii::$app->user->isGuest): ?>
+                <a href="<?= Yii::$app->urlManager->createUrl(['site/login']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                    <i class="bi bi-person-plus fs-3"></i>
+                    <span>Iniciar Sessão</span>
+                </a>
+            <?php else: ?>
+                <a href="<?= Yii::$app->urlManager->createUrl(['site/perfil']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                    <i class="bi bi-person fs-3"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="<?= Yii::$app->urlManager->createUrl(['site/carrinho']) ?>" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                    <i class="bi bi-cart fs-3"></i>
+                    <span>Carrinho</span>
+                </a>
+                <form method="post" action="<?= Yii::$app->urlManager->createUrl(['site/logout']) ?>" class="d-flex flex-column align-items-center">
+                    <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+                    <button type="submit" class="btn d-flex flex-column align-items-center text-black me-5" style="border: none; background: none;">
+                        <i class="bi bi-box-arrow-right fs-3"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            <?php endif; ?>
+        </div>
 
-            </div>
-        </nav>
+    </div>
+</nav>
+
     <?php endif; ?>
 
     <main>
