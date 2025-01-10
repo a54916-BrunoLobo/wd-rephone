@@ -49,10 +49,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>">Loja</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="#">Recondicionados</a>
+                    <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>">Catálogo</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black me-4 fs-5 ms-4" style="font-weight:500" href="<?= Yii::$app->urlManager->createUrl(['site/comparar']) ?>">Comparar</a>
@@ -121,8 +118,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     <div class="col-md-3 text-center">
                         <h6 class="fw-bold">Links Úteis</h6>
                         <ul class="list-unstyled">
-                            <li><a href="../about_us/about_us.php" class="text-black text-decoration-none" style="font-weight:300">Sobre nós</a></li>
-                            <li><a href="#" class="text-black text-decoration-none" style="font-weight:300">Comparar</a></li>
+                            <li><a href="<?= Yii::$app->urlManager->createUrl(['site/about']) ?>" class="text-black text-decoration-none" style="font-weight:300">Sobre nós</a></li>
+                            <li><a href="<?= Yii::$app->urlManager->createUrl(['site/comparar']) ?>" class="text-black text-decoration-none" style="font-weight:300">Comparar</a></li>
                         </ul>
                     </div>
                     <div class="col-md-3 text-center">
