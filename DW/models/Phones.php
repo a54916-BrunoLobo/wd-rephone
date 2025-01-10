@@ -92,26 +92,21 @@ class Phones extends \yii\db\ActiveRecord
     //     return $this->hasMany(BuyHistory::class, ['phone_id' => 'phone_id']);
     // }
 
-    /**
-     * Gets query for [[Color]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getColor()
     {
         return $this->hasOne(Color::class, ['color_id' => 'color_id']);
     }
-
-    /**
-     * Gets query for [[Condition]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
+    
     public function getCondition()
     {
         return $this->hasOne(Condition::class, ['condition_id' => 'condition_id']);
     }
-
+    
+    public function getStorage()
+    {
+        return $this->hasOne(Storage::class, ['storage_id' => 'storage_id']);
+    }
+    
     /**
      * Gets query for [[Ram]].
      *
@@ -120,16 +115,6 @@ class Phones extends \yii\db\ActiveRecord
     public function getRam()
     {
         return $this->hasOne(Ram::class, ['ram_id' => 'ram_id']);
-    }
-
-    /**
-     * Gets query for [[Storage]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStorage()
-    {
-        return $this->hasOne(Storage::class, ['storage_id' => 'storage_id']);
     }
 
     /**
@@ -145,6 +130,19 @@ class Phones extends \yii\db\ActiveRecord
     public function getProducts()
 {
     return Phones::find()->all(); // Obtém todos os registros da tabela 'phones'
+}
+
+
+public function getCssColor()
+{
+    $colorMapping = [
+        'Vermelho' => 'red',
+        'Azul' => 'blue',
+        'Preto' => 'black',
+        'Branco' => 'white',
+    ];
+
+    return $colorMapping[$this->color->color_name] ?? 'gray'; // Default para gray se a cor não for encontrada
 }
 
 }

@@ -164,10 +164,13 @@ $this->registerCssFile('@web/css/catalogo.css');
 
         <section class="col-lg-9 col-md-8">
             <div class="row mb-4">
-                <div class="col-12">
-                    <input type="search" class="form-control" placeholder="Pesquisar por telemóveis...">
-                </div>
-            </div>
+    <div class="col-12">
+        <?= Html::beginForm(['site/catalogo'], 'get') ?>
+        <input type="search" name="search" class="form-control" placeholder="Pesquisar por telemóveis..." value="<?= Html::encode(Yii::$app->request->get('search', '')) ?>">
+        <?= Html::endForm() ?>
+    </div>
+</div>
+
 
             
             <div class="row g-3">

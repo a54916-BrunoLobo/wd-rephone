@@ -157,53 +157,65 @@ class SiteController extends Controller
     {
         $query = Phones::find()
             ->joinWith(['color', 'condition', 'ram', 'storage']); // Relaciona tabelas auxiliares
-
+    
+        // Palavra-chave da pesquisa
+        $keyword = Yii::$app->request->get('search');
+        if (!empty($keyword)) {
+            $query->andWhere(['or',
+                ['like', 'phone_model', $keyword],
+                ['like', 'phone_brand', $keyword],
+                ['like', 'color.color_name', $keyword],
+                ['like', 'condition.condition_name', $keyword]
+            ]);
+        }
+    
         // Filtro de Preço
         $price = Yii::$app->request->get('price');
         if (!empty($price)) {
             $query->andWhere(['<=', 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
         }
-
+    
         // Filtro de RAM
         $rams = Yii::$app->request->get('ram');
         if (!empty($rams)) {
             $query->andWhere(['IN', 'ram.ram_name', $rams]);
         }
-
+    
         // Filtro de Armazenamento
         $storages = Yii::$app->request->get('storage');
         if (!empty($storages)) {
             $query->andWhere(['IN', 'storage.storage_name', $storages]);
         }
-
+    
         // Filtro de Estado (Bateria ou Condição Geral)
         $conditions = Yii::$app->request->get('condition');
         if (!empty($conditions)) {
             $query->andWhere(['IN', 'condition.condition_name', $conditions]);
         }
-
+    
         // Filtro de Cor
         $colors = Yii::$app->request->get('color');
         if (!empty($colors)) {
             $query->andWhere(['IN', 'color.color_name', $colors]);
         }
-
+    
         // Filtro de Câmera Principal
         $cameraOptions = Yii::$app->request->get('camera');
         if (!empty($cameraOptions)) {
             $query->andWhere(['IN', 'phone_pcamera', $cameraOptions]);
         }
-
+    
         // Filtro de Bateria
         $batteryStates = Yii::$app->request->get('battery');
         if (!empty($batteryStates)) {
             $query->andWhere(['IN', 'phone_battery', $batteryStates]);
         }
-
+    
         $phones = $query->all();
-
+    
         return $this->render('catalogo', ['phones' => $phones]);
     }
+    
 
     public function actionGetPhoneDetails($id)
 {
@@ -251,16 +263,11 @@ public function actionComparar()
     ]);
 }
 
-    public function actionDet_ent()
-    {
-        return $this->render('det_ent');
-    }
-
-    public function actionDet_tele($id)
+public function actionDet_tele($id)
 {
     $phone = Phones::find()
         ->where(['phone_id' => $id])
-        ->with(['color', 'condition', 'ram', 'storage'])
+        ->with(['color', 'condition', 'ram', 'storage']) // Ensure related tables are joined
         ->one();
 
     if (!$phone) {
@@ -270,6 +277,7 @@ public function actionComparar()
 
     return $this->render('det_tele', ['phone' => $phone]);
 }
+
 
 
 
