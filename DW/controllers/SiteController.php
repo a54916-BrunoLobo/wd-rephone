@@ -462,5 +462,22 @@ public function actionDet_tele($id)
         return $this->redirect(['site/carrinho']);
     }
     
+    public function actionEditPhone($id)
+{
+    $phone = Phones::findOne($id);
+
+    if (Yii::$app->request->isPost) {
+        $phone->load(Yii::$app->request->post());
+        $phone->imageFile = UploadedFile::getInstance($phone, 'imageFile');
+        if ($phone->upload() && $phone->save()) {
+            Yii::$app->session->setFlash('success', 'Telefone atualizado com sucesso!');
+        } else {
+            Yii::$app->session->setFlash('error', 'Erro ao atualizar telefone.');
+        }
+    }
+
+    return $this->render('edit_phone', ['phone' => $phone]);
+}
+
 
 }

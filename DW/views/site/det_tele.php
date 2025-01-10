@@ -15,7 +15,7 @@ $this->registerCssFile('@web/css/det_tele.css');
             <div id="productCarousel" class="carousel slide product-carousel" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="<?= $phone->phone_image ?? 'https://via.placeholder.com/400x300' ?>" class="img-fluid" alt="Imagem do Produto">
+                    <img src="<?= Url::to('@web/' . $phone->phone_image) ?>" class="img-fluid" alt="Imagem do Produto" style="width: 400px; height: 300px;">
                     </div>
                 </div>
                 <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">

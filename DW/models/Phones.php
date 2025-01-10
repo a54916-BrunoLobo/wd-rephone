@@ -40,6 +40,8 @@ class Phones extends \yii\db\ActiveRecord
         return 'phones';
     }
 
+    public $imageFile; // Para lidar com uploads
+
     /**
      * {@inheritdoc}
      */
@@ -51,10 +53,8 @@ class Phones extends \yii\db\ActiveRecord
             [['phone_size', 'phone_pcamera', 'phone_scamera', 'phone_chip', 'phone_model', 'phone_weight', 'phone_brand', 'phone_conection'], 'string', 'max' => 45],
             [['phone_price', 'phone_battery'], 'string', 'max' => 11],
             [['phone_id'], 'unique'],
-            [['color_id'], 'exist', 'skipOnError' => true, 'targetClass' => Color::class, 'targetAttribute' => ['color_id' => 'color_id']],
-            [['storage_id'], 'exist', 'skipOnError' => true, 'targetClass' => Storage::class, 'targetAttribute' => ['storage_id' => 'storage_id']],
-            [['ram_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ram::class, 'targetAttribute' => ['ram_id' => 'ram_id']],
-            [['condition_id'], 'exist', 'skipOnError' => true, 'targetClass' => Condition::class, 'targetAttribute' => ['condition_id' => 'condition_id']],
+            [['phone_image'], 'string', 'max' => 255],
+            [['imageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => 'png, jpg, jpeg'],
         ];
     }
 
@@ -145,4 +145,15 @@ public function getCssColor()
     return $colorMapping[$this->color->color_name] ?? 'gray'; // Default para gray se a cor não for encontrada
 }
 
+
+public function upload()
+{
+    if ($this->validate()) {
+        $filePath = 'uploads/' . $this->imageFile->baseName . '.' . $this->imageFile->extension;
+        $this->imageFile->saveAs($filePath);
+        $this->phone_image = $filePath;
+        return true;
+    }
+    return false;
+}
 }

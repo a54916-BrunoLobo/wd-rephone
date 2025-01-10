@@ -169,10 +169,7 @@ $this->registerCssFile('@web/css/catalogo.css');
         <input type="search" name="search" class="form-control" placeholder="Pesquisar por telemóveis..." value="<?= Html::encode(Yii::$app->request->get('search', '')) ?>">
         <?= Html::endForm() ?>
     </div>
-</div>
-
-
-            
+</div> 
             <div class="row g-3">
                 <?php if (!empty($phones)): ?>
                     <?php foreach ($phones as $phone): ?>
@@ -181,7 +178,7 @@ $this->registerCssFile('@web/css/catalogo.css');
                                 <div class="position-relative" 
                                      style="cursor: pointer;" 
                                      onclick="window.location.href='<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>'">
-                                    <img src="<?= $phone->phone_image ?? 'https://via.placeholder.com/200' ?>" class="card-img-top p-3" alt="Imagem do Produto">
+                                     <img src="<?= Url::to('@web/' . $phone->phone_image) ?>" class="card-img-top p-3" alt="Imagem do Produto" style="width: 200px; height: 200px;">
                                     <!-- Badge de Desconto -->
                                     <?php if (!empty($phone->discount)): ?>
                                         <span class="badge bg-danger text-white position-absolute top-0 start-0 m-2">-<?= $phone->discount ?>% off</span>
