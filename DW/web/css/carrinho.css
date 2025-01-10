@@ -28,6 +28,20 @@ body, html {
     border-radius: 0.5rem;
 }
 
+#product-list .row {
+    scrollbar-width: thin;
+    scrollbar-color: #aaa transparent;
+}
+
+#product-list .row::-webkit-scrollbar {
+    height: 8px;
+}
+
+#product-list .row::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 4px;
+}
+
 .list-group-item {
     border: none;
     padding: 0.75rem 0;
