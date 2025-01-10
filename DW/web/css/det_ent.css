@@ -7,35 +7,44 @@ body, html {
 
 .container {
     display: flex;
-    justify-content: flex-start; /* Alinha tudo à esquerda */
-    align-items: center; /* Centraliza os containers verticalmente */
-    padding-top: 10px;
+    justify-content: space-between; /* Alinha os containers lado a lado */
+    align-items: flex-start; /* Alinha os containers no topo */
+    gap: 20px; /* Reduz o espaçamento entre os containers */
+    padding: 20px; /* Ajusta o padding geral */
     max-width: 1200px;
     margin: auto;
 }
 
 .form-container {
-    width: 80%; /* Aumenta a largura */
-    height: auto; /* Altura ajustada automaticamente */
     background-color: #fff;
     border-radius: 8px;
     padding: 30px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    min-height: 500px; /* Opcional: define uma altura mínima */
-    margin-left: -150px;
+    width: 65%; /* Ocupa 65% da largura */
 }
 
-
 .summary-container {
-    width: 30%; /* Reduz a largura do container da direita */
-    height: 70%;
     background-color: #fff;
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 30%; /* Ocupa 30% da largura */
     text-align: center;
-    margin-left: -200px; /* Ajusta o espaçamento entre os containers */
 }
+
+/* Ajuste adicional para telas menores */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Empilha os containers verticalmente */
+        gap: 10px; /* Reduz o espaçamento entre os containers */
+    }
+
+    .form-container, .summary-container {
+        width: 100%; /* Containers ocupam toda a largura */
+    }
+}
+
+
 
 /* Estilos para os campos de entrada */
 .input-group {

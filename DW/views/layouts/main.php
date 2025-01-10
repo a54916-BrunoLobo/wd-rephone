@@ -105,7 +105,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         <?php endif ?>
     </main>
 
-    <?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register', 'carrinho'])): ?>
+    <?php if (!in_array(Yii::$app->controller->action->id, ['login', 'register', 'carrinho', 'det_ent'])): ?>
         <footer id="footer" class="mt-auto py-3 bg-light">
             <div class="container" style="padding-top:10px;">
                 <div class="row">
