@@ -155,128 +155,123 @@ class SiteController extends Controller
 
     public function actionCatalogo()
     {
+
+
         $query = Phones::find()
             ->joinWith(['color', 'condition', 'ram', 'storage'], true, 'LEFT JOIN'); // Relaciona tabelas auxiliares
-    
+
+
         // Palavra-chave da pesquisa
         $keyword = Yii::$app->request->get('search');
         if (!empty($keyword)) {
-            $query->andWhere(['or',
+            $query->andWhere([
+                'or',
                 ['like', 'phone_model', $keyword],
                 ['like', 'phone_brand', $keyword],
                 ['like', 'color.color_name', $keyword],
                 ['like', 'condition.condition_name', $keyword]
             ]);
         }
-    
-        // Filtro de Preço
+
+        // Filtro de Preço com operador
         $price = Yii::$app->request->get('price');
-        if (!empty($price)) {
-            $query->andWhere(['<=', 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
+        $operator = Yii::$app->request->get('operator', '<='); // Default operator is '<='
+
+        if (!empty($price) && in_array($operator, ['<', '<=', '>', '>='])) {
+            $query->andWhere([$operator, 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
         }
-    
+
+
         // Filtro de RAM
         $rams = Yii::$app->request->get('ram');
         if (!empty($rams)) {
             $query->andWhere(['IN', 'ram.ram_name', $rams]);
         }
-    
+
         // Filtro de Armazenamento
         $storages = Yii::$app->request->get('storage');
         if (!empty($storages)) {
             $query->andWhere(['IN', 'storage.storage_name', $storages]);
         }
-    
-        // Filtro de Estado (Bateria ou Condição Geral)
+
+        // Filtro de Estado (Condição Geral)
         $conditions = Yii::$app->request->get('condition');
         if (!empty($conditions)) {
             $query->andWhere(['IN', 'condition.condition_name', $conditions]);
         }
-    
-        // Filtro de Cor
-        $colors = Yii::$app->request->get('color');
-        if (!empty($colors)) {
-            $query->andWhere(['IN', 'color.color_name', $colors]);
-        }
-    
+
         // Filtro de Câmera Principal
         $cameraOptions = Yii::$app->request->get('camera');
         if (!empty($cameraOptions)) {
             $query->andWhere(['IN', 'phone_pcamera', $cameraOptions]);
         }
-    
-        // Filtro de Bateria
-        $batteryStates = Yii::$app->request->get('battery');
-        if (!empty($batteryStates)) {
-            $query->andWhere(['IN', 'phone_battery', $batteryStates]);
-        }
-    
+
         $phones = $query->all();
-    
+
         return $this->render('catalogo', ['phones' => $phones]);
     }
-    
+
 
     public function actionGetPhoneDetails($id)
-{
-    Yii::info("AJAX request received for Phone ID: $id", __METHOD__);
-    Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+    {
+        Yii::info("AJAX request received for Phone ID: $id", __METHOD__);
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 
-    $phone = Phones::find()
-        ->where(['phone_id' => $id])
-        ->with(['color', 'condition', 'ram', 'storage'])
-        ->asArray()
-        ->one();
+        $phone = Phones::find()
+            ->where(['phone_id' => $id])
+            ->with(['color', 'condition', 'ram', 'storage'])
+            ->asArray()
+            ->one();
 
-    if ($phone) {
-        return ['success' => true, 'data' => $phone];
-    }
-
-    return ['success' => false, 'message' => 'Phone not found'];
-}
-
-public function actionComparar()
-{
-    // Fetch all phones to populate dropdowns
-    $phones = Phones::find()->all();
-
-    // Initialize selected phones for comparison
-    $selectedPhones = [];
-
-    // Check if the user submitted phone selections
-    $request = Yii::$app->request;
-    if ($request->isPost) {
-        $phoneIds = $request->post('phone_ids', []);
-
-        if (!empty($phoneIds)) {
-            $selectedPhones = Phones::find()
-                ->where(['phone_id' => $phoneIds])
-                ->with(['color', 'condition', 'ram', 'storage'])
-                ->all();
+        if ($phone) {
+            return ['success' => true, 'data' => $phone];
         }
+
+        return ['success' => false, 'message' => 'Phone not found'];
     }
 
-    // Render the comparar view with phones and selectedPhones
-    return $this->render('comparar', [
-        'phones' => $phones,
-        'selectedPhones' => $selectedPhones,
-    ]);
-}
+    public function actionComparar()
+    {
+        // Fetch all phones to populate dropdowns
+        $phones = Phones::find()->all();
 
-public function actionDet_tele($id)
-{
-    $phone = Phones::find()
-        ->where(['phone_id' => $id])
-        ->with(['color', 'condition', 'ram', 'storage']) // Ensure related tables are joined
-        ->one();
+        // Initialize selected phones for comparison
+        $selectedPhones = [];
 
-    if (!$phone) {
-        Yii::$app->session->setFlash('error', 'Produto não encontrado.');
-        return $this->redirect(['site/catalogo']);
+        // Check if the user submitted phone selections
+        $request = Yii::$app->request;
+        if ($request->isPost) {
+            $phoneIds = $request->post('phone_ids', []);
+
+            if (!empty($phoneIds)) {
+                $selectedPhones = Phones::find()
+                    ->where(['phone_id' => $phoneIds])
+                    ->with(['color', 'condition', 'ram', 'storage'])
+                    ->all();
+            }
+        }
+
+        // Render the comparar view with phones and selectedPhones
+        return $this->render('comparar', [
+            'phones' => $phones,
+            'selectedPhones' => $selectedPhones,
+        ]);
     }
 
-    return $this->render('det_tele', ['phone' => $phone]);
-}
+    public function actionDet_tele($id)
+    {
+        $phone = Phones::find()
+            ->where(['phone_id' => $id])
+            ->with(['color', 'condition', 'ram', 'storage']) // Ensure related tables are joined
+            ->one();
+
+        if (!$phone) {
+            Yii::$app->session->setFlash('error', 'Produto não encontrado.');
+            return $this->redirect(['site/catalogo']);
+        }
+
+        return $this->render('det_tele', ['phone' => $phone]);
+    }
 
 
 
@@ -305,15 +300,15 @@ public function actionDet_tele($id)
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['site/login']);
         }
-    
+
         $userId = Yii::$app->user->id;
         $phoneId = Yii::$app->request->post('phone_id');
         $quantity = Yii::$app->request->post('quantity', 1);
-    
+
         if ($phoneId) {
             // Check for existing cart entry
             $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
-    
+
             if ($cartItem) {
                 // Update quantity if the item exists
                 $cartItem->quantidade += $quantity;
@@ -324,7 +319,7 @@ public function actionDet_tele($id)
                 $cartItem->phones_id = $phoneId;
                 $cartItem->quantidade = $quantity;
             }
-    
+
             if ($cartItem->save()) {
                 Yii::$app->session->setFlash('success', 'Produto adicionado ao carrinho!');
             } else {
@@ -333,12 +328,12 @@ public function actionDet_tele($id)
         } else {
             Yii::$app->session->setFlash('error', 'Nenhum produto selecionado para adicionar.');
         }
-    
+
         return $this->redirect(['site/catalogo']);
     }
-    
-    
-    
+
+
+
 
     public function actionCarrinho()
     {
@@ -357,61 +352,61 @@ public function actionDet_tele($id)
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['site/login']);
         }
-    
+
         $userId = Yii::$app->user->id; // ID do usuário autenticado
-    
+
         // Busca todos os itens do carrinho do usuário
         $cartItems = Carrinho::find()->where(['users_id' => $userId])->all();
-    
+
         if (empty($cartItems)) {
             // Se o carrinho estiver vazio, redireciona com uma mensagem de erro
             Yii::$app->session->setFlash('error', 'Seu carrinho está vazio. Adicione itens para finalizar a compra.');
             return $this->redirect(['site/carrinho']);
         }
-    
+
         // Processar a compra (exemplo: registrar um pedido, enviar e-mail, etc.)
         // Aqui você pode adicionar lógica adicional, como salvar em uma tabela de pedidos (orders)
-    
+
         // Após processar, limpa o carrinho
         foreach ($cartItems as $item) {
             $item->delete(); // Remove cada item do carrinho
         }
-    
+
         // Define a mensagem de sucesso
         Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso! Obrigado por comprar conosco.');
-    
+
         // Redireciona para a página inicial
         return $this->redirect(['site/index']);
     }
-    
+
 
     public function actionUploadProfilePicture()
     {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-    
+
         // Obtenha o usuário autenticado
         $user = Yii::$app->user->identity;
-    
+
         // Verifique se o usuário está autenticado
         if (Yii::$app->user->isGuest || !$user instanceof \app\models\Users) {
             return ['success' => false, 'message' => 'Usuário não autenticado ou inválido.'];
         }
-    
+
         // Obtenha o arquivo enviado
         $file = UploadedFile::getInstanceByName('profile_picture');
         if (!$file) {
             return ['success' => false, 'message' => 'Nenhum arquivo foi enviado.'];
         }
-    
+
         // Gere o caminho do arquivo
         $fileName = Yii::$app->security->generateRandomString() . '.' . $file->extension;
         $filePath = 'uploads/' . $fileName;
-    
+
         // Salve o arquivo no diretório 'uploads/'
         if ($file->saveAs($filePath)) {
             // Atualize o atributo profile_picture no modelo do usuário
             $user->profile_picture = $fileName; // Apenas o nome do arquivo, para facilitar o acesso posterior
-    
+
             // Salve as alterações no banco de dados
             if ($user->save(false)) { // 'false' desativa a validação (certifique-se de que o modelo está correto)
                 return [
@@ -425,23 +420,23 @@ public function actionDet_tele($id)
                 return ['success' => false, 'message' => 'Erro ao salvar as alterações no banco de dados.'];
             }
         }
-    
+
         // Caso o salvamento do arquivo falhe
         return ['success' => false, 'message' => 'Erro ao salvar o arquivo no servidor.'];
     }
-    
+
     public function actionRemoveFromCart()
     {
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['site/login']);
         }
-    
+
         $cartId = Yii::$app->request->post('cart_id'); // ID do item no carrinho
         $userId = Yii::$app->user->id; // ID do usuário autenticado
-    
+
         if ($cartId) {
             $cartItem = Carrinho::findOne(['carrinho_id' => $cartId, 'users_id' => $userId]);
-    
+
             if ($cartItem) {
                 if ($cartItem->quantidade > 1) {
                     // Reduz a quantidade em 1
@@ -459,39 +454,37 @@ public function actionDet_tele($id)
         } else {
             Yii::$app->session->setFlash('error', 'ID do item inválido.');
         }
-    
+
         return $this->redirect(['site/carrinho']);
     }
-    
+
     public function actionEditPhone($id)
-{
-    $phone = Phones::findOne($id);
+    {
+        $phone = Phones::findOne($id);
 
-    if (Yii::$app->request->isPost) {
-        $phone->load(Yii::$app->request->post());
-        $phone->imageFile = UploadedFile::getInstance($phone, 'imageFile');
-        if ($phone->upload() && $phone->save()) {
-            Yii::$app->session->setFlash('success', 'Telefone atualizado com sucesso!');
-        } else {
-            Yii::$app->session->setFlash('error', 'Erro ao atualizar telefone.');
+        if (Yii::$app->request->isPost) {
+            $phone->load(Yii::$app->request->post());
+            $phone->imageFile = UploadedFile::getInstance($phone, 'imageFile');
+            if ($phone->upload() && $phone->save()) {
+                Yii::$app->session->setFlash('success', 'Telefone atualizado com sucesso!');
+            } else {
+                Yii::$app->session->setFlash('error', 'Erro ao atualizar telefone.');
+            }
         }
+
+        return $this->render('edit_phone', ['phone' => $phone]);
     }
 
-    return $this->render('edit_phone', ['phone' => $phone]);
-}
+    public function actionDet_ent()
+    {
+        $cartItems = Yii::$app->request->post('cart_items', []);
 
-public function actionDet_ent()
-{
-    $cartItems = Yii::$app->request->post('cart_items', []);
+        if (empty($cartItems)) {
+            Yii::$app->session->setFlash('error', 'Seu carrinho está vazio ou houve um erro ao processar os itens.');
+            return $this->redirect(['site/carrinho']);
+        }
 
-    if (empty($cartItems)) {
-        Yii::$app->session->setFlash('error', 'Seu carrinho está vazio ou houve um erro ao processar os itens.');
-        return $this->redirect(['site/carrinho']);
+        // Lógica para processar os itens e exibir a página de detalhes de entrega
+        return $this->render('det_ent', ['cartItems' => $cartItems]);
     }
-
-    // Lógica para processar os itens e exibir a página de detalhes de entrega
-    return $this->render('det_ent', ['cartItems' => $cartItems]);
-}
-
-
 }

@@ -58,73 +58,73 @@
                 <p>Telemóveis mais requisitados pelos nossos clientes.</p>
             </div>
             <div class="row text-center mb-5">
-            <?php foreach ($popularPhones as $phone): ?>
-    <div class="col-6 col-md-3 col-lg-2 mb-4">
-    <div class="card shadow-sm h-100 text-center" style="margin: 0; padding: 0; background-color: transparent; border: none;">
-    <div class="mockup-card mx-auto mt-4" style="margin: 0; padding: 0;">
-        <img src="<?= $phone->phone_image ?? 'https://via.placeholder.com/200' ?>" 
-             class="img-fluid mx-auto d-block" 
-             style="width: 100%; height: 100%; max-width: 150px; max-height: 150px; object-fit: cover; border-radius: 8px;">
-    </div>
-    <div class="card-body">
-        <h6 class="card-title"><?= Html::encode($phone->phone_brand . ' ' . $phone->phone_model) ?></h6>
-        <a href="<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>" class="stretched-link">Mais Detalhes &raquo;</a>
-    </div>
-</div>
+                <?php foreach ($popularPhones as $phone): ?>
+                    <div class="col-6 col-md-3 col-lg-2 mb-4">
+                        <div class="card shadow-sm h-100 text-center" style="margin: 0; padding: 0; background-color: transparent; border: none;">
+                            <div class="mockup-card mx-auto mt-4" style="margin: 0; padding: 0;">
+                                <img src="<?= $phone->phone_image ?? 'https://via.placeholder.com/200' ?>"
+                                    class="img-fluid mx-auto d-block"
+                                    style="width: 100%; height: 100%; max-width: 150px; max-height: 150px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title"><?= Html::encode($phone->phone_brand . ' ' . $phone->phone_model) ?></h6>
+                                <a href="<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>" class="stretched-link">Mais Detalhes &raquo;</a>
+                            </div>
+                        </div>
 
-    </div>
-<?php endforeach; ?>
+                    </div>
+                <?php endforeach; ?>
 
 
-        <!-- Seção adicional: Escolha sua categoria -->
-        <div class="container text-center section">
-    <div class="text-center mb-5">
-        <h3 class="mb-2" style="font-weight: 600;">Escolhe o que desejas.</h3>
-    </div>
-            <div class="row text-center">
-                <!-- Cards de categorias -->
-                <div class="col-6 mb-4">
-                    <div class="card shadow-sm">
-                        <a href="#" class="stretched-link">
-                            <img src="<?= Url::to('@web/assets/lowprice.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
-                            <div class="card-body">
-                                <h6 class="card-title">Económicos</h6>
+                <div class="container text-center section">
+                    <div class="text-center mb-5">
+                        <h3 class="mb-2" style="font-weight: 600;">Escolhe o que desejas.</h3>
+                    </div>
+                    <div class="row text-center">
+                        <!-- Cards de categorias -->
+                        <div class="col-6 mb-4">
+                            <div class="card shadow-sm">
+                                <a href="<?= Url::to(['site/catalogo', 'price' => 300]) ?>" class="stretched-link">
+                                    <img src="<?= Url::to('@web/assets/lowprice.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Económicos</h6>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card shadow-sm">
+                                <a href="<?= Url::to(['site/catalogo', 'condition' => ['Excelente']]) ?>" class="stretched-link">
+                                    <img src="<?= Url::to('@web/assets/star.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Melhor Condição</h6>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card shadow-sm">
+                                <a href="<?= Url::to(['site/catalogo', 'price' => 700, 'operator' => '>']) ?>" class="stretched-link">
+                                    <img src="<?= Url::to('@web/assets/best.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Topo de Gama</h6>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card shadow-sm">
+                                <a href="<?= Url::to(['site/catalogo', 'camera' => ['64MP', '108MP']]) ?>" class="stretched-link">
+                                    <img src="<?= Url::to('@web/assets/camera.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Melhores para Fotos</h6>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-6 mb-4">
-                    <div class="card shadow-sm">
-                        <a href="#" class="stretched-link">
-                            <img src="<?= Url::to('@web/assets/recent.png') ?>" class="img-fluid mx-auto mt-4" style="width: 70px; height: 70px;">
-                            <div class="card-body">
-                                <h6 class="card-title">Últimos Lançamentos</h6>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-6 mb-4">
-                    <div class="card shadow-sm">
-                        <a href="#" class="stretched-link">
-                            <img src="<?= Url::to('@web/assets/best.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
-                            <div class="card-body">
-                                <h6 class="card-title">Topo de Gama</h6>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-6 mb-4">
-                    <div class="card shadow-sm">
-                        <a href="#" class="stretched-link">
-                            <img src="<?= Url::to('@web/assets/bseller.png') ?>" class="img-fluid mx-auto mt-4" style="width: 90px; height: 90px;">
-                            <div class="card-body">
-                                <h6 class="card-title">Mais Vendidos</h6>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+
     </main>
 
     <!-- Flash messages -->
