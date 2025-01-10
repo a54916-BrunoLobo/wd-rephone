@@ -286,33 +286,37 @@ public function actionComparar()
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['site/login']);
         }
-
+    
         $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
         $phoneId = Yii::$app->request->post('phone_id');
-
+    
         if ($phoneId) {
+            // Verifica se o item já está no carrinho
             $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
-
+    
             if ($cartItem) {
-                // Se o item já está no carrinho, aumente a quantidade
+                // Incrementa a quantidade
                 $cartItem->quantidade += 1;
             } else {
-                // Caso contrário, adicione um novo item ao carrinho
+                // Cria um novo item no carrinho
                 $cartItem = new Carrinho();
                 $cartItem->users_id = $userId;
                 $cartItem->phones_id = $phoneId;
                 $cartItem->quantidade = 1;
             }
-
+    
             if ($cartItem->save()) {
                 Yii::$app->session->setFlash('success', 'Produto adicionado ao carrinho!');
             } else {
                 Yii::$app->session->setFlash('error', 'Erro ao adicionar o produto ao carrinho.');
             }
+        } else {
+            Yii::$app->session->setFlash('error', 'Nenhum produto selecionado para adicionar.');
         }
-
+    
         return $this->redirect(['site/catalogo']);
     }
+    
 
     public function actionCarrinho()
     {
@@ -331,17 +335,33 @@ public function actionComparar()
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['site/login']);
         }
-
-        $userId = Yii::$app->user->id;
-
-        // Limpar o carrinho
-        Carrinho::deleteAll(['users_id' => $userId]);
-
-        // Redirecionar com mensagem de sucesso
-        Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso!');
-
+    
+        $userId = Yii::$app->user->id; // ID do usuário autenticado
+    
+        // Busca todos os itens do carrinho do usuário
+        $cartItems = Carrinho::find()->where(['users_id' => $userId])->all();
+    
+        if (empty($cartItems)) {
+            // Se o carrinho estiver vazio, redireciona com uma mensagem de erro
+            Yii::$app->session->setFlash('error', 'Seu carrinho está vazio. Adicione itens para finalizar a compra.');
+            return $this->redirect(['site/carrinho']);
+        }
+    
+        // Processar a compra (exemplo: registrar um pedido, enviar e-mail, etc.)
+        // Aqui você pode adicionar lógica adicional, como salvar em uma tabela de pedidos (orders)
+    
+        // Após processar, limpa o carrinho
+        foreach ($cartItems as $item) {
+            $item->delete(); // Remove cada item do carrinho
+        }
+    
+        // Define a mensagem de sucesso
+        Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso! Obrigado por comprar conosco.');
+    
+        // Redireciona para a página inicial
         return $this->redirect(['site/index']);
     }
+    
 
     public function actionUploadProfilePicture()
     {
@@ -389,31 +409,37 @@ public function actionComparar()
     }
     
     public function actionRemoveFromCart()
-{
-    if (Yii::$app->user->isGuest) {
-        return $this->redirect(['site/login']);
-    }
-
-    $cartId = Yii::$app->request->post('cart_id'); // ID do item no carrinho
-    $userId = Yii::$app->user->id; // ID do usuário autenticado
-
-    // Encontrar o item do carrinho
-    $cartItem = Carrinho::findOne(['carrinho_id' => $cartId, 'users_id' => $userId]);
-
-    if ($cartItem) {
-        if ($cartItem->quantidade > 1) {
-            // Reduzir a quantidade em 1
-            $cartItem->quantidade -= 1;
-            $cartItem->save();
-        } else {
-            // Se a quantidade for 1, remove o item do carrinho
-            $cartItem->delete();
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->redirect(['site/login']);
         }
-    } else {
-        Yii::$app->session->setFlash('error', 'Produto não encontrado no carrinho.');
+    
+        $cartId = Yii::$app->request->post('cart_id'); // ID do item no carrinho
+        $userId = Yii::$app->user->id; // ID do usuário autenticado
+    
+        if ($cartId) {
+            $cartItem = Carrinho::findOne(['carrinho_id' => $cartId, 'users_id' => $userId]);
+    
+            if ($cartItem) {
+                if ($cartItem->quantidade > 1) {
+                    // Reduz a quantidade em 1
+                    $cartItem->quantidade -= 1;
+                    $cartItem->save();
+                    Yii::$app->session->setFlash('success', 'Quantidade reduzida no carrinho.');
+                } else {
+                    // Remove o item do carrinho
+                    $cartItem->delete();
+                    Yii::$app->session->setFlash('success', 'Item removido do carrinho.');
+                }
+            } else {
+                Yii::$app->session->setFlash('error', 'Item não encontrado no carrinho.');
+            }
+        } else {
+            Yii::$app->session->setFlash('error', 'ID do item inválido.');
+        }
+    
+        return $this->redirect(['site/carrinho']);
     }
-
-    return $this->redirect(['site/carrinho']);
-}
+    
 
 }
