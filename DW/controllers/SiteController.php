@@ -204,13 +204,6 @@ class SiteController extends Controller
     return $this->render('catalogo', ['phones' => $phones]);
 }
 
-
-
-    public function actionCarrinho()
-    {
-        return $this->render('carrinho');
-    }
-
     public function actionComparar()
     {
         return $this->render('comparar');
@@ -245,4 +238,50 @@ class SiteController extends Controller
     
     
     
+
+public function actionAddToCart()
+{
+    if (Yii::$app->user->isGuest) {
+        return $this->redirect(['site/login']);
+    }
+
+    $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
+    $phoneId = Yii::$app->request->post('phone_id');
+
+    if ($phoneId) {
+        $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
+
+        if ($cartItem) {
+            // Se o item já está no carrinho, aumente a quantidade
+            $cartItem->quantidade += 1;
+        } else {
+            // Caso contrário, adicione um novo item ao carrinho
+            $cartItem = new Carrinho();
+            $cartItem->users_id = $userId;
+            $cartItem->phones_id = $phoneId;
+            $cartItem->quantidade = 1;
+        }
+
+        if ($cartItem->save()) {
+            Yii::$app->session->setFlash('success', 'Produto adicionado ao carrinho!');
+        } else {
+            Yii::$app->session->setFlash('error', 'Erro ao adicionar o produto ao carrinho.');
+        }
+    }
+
+    return $this->redirect(['site/catalogo']);
+}
+
+public function actionCarrinho()
+{
+    if (Yii::$app->user->isGuest) {
+        return $this->redirect(['site/login']);
+    }
+
+    $userId = Yii::$app->user->id;
+    $cartItems = Carrinho::find()->where(['users_id' => $userId])->with('phone')->all();
+
+    return $this->render('carrinho', ['cartItems' => $cartItems]);
+}
+
 } 

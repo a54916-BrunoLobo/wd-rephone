@@ -7,38 +7,49 @@ $this->title = 'RePhone - Carrinho';
 
 $this->registerCssFile('@web/css/carrinho.css');
 ?>
-    <div class="container-fluid bg-white shadow-sm fixed-top">
+
+<div class="container-fluid bg-white shadow-sm fixed-top">
     <div class="d-flex justify-content-between align-items-center p-3">
         <h1 class="fs-5 fw-bold m-0">
-            <a href="#" class="text-dark text-decoration-none">&lt; Voltar</a>
+            <a href="<?= Yii::$app->urlManager->createUrl(['site/catalogo']) ?>" class="text-dark text-decoration-none">&lt; Voltar</a>
         </h1>
         <h1 class="fs-4 fw-bold m-0">RePhone</h1>
     </div>
 </div>
 
-    <div class="container d-flex justify-content-center align-items-center vh-100">
+<div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="row w-100 justify-content-center">
         <div class="col-lg-8 mb-4">
             <div class="card shadow-sm p-4" id="product-list">
                 <h2 class="fw-bold mb-4">O meu carrinho</h2>
                 <div class="row mb-4">
-                    <div class="col-lg-4 col-md-6 col-sm-6">
-                        <div class="card h-100 shadow-sm d-flex flex-column">
-                            <div class="position-relative">
-                                <img src="https://via.placeholder.com/200" class="card-img-top p-3" alt="Product Image">
-                            </div>
-                            <div class="card-body text-center d-flex flex-column">
-                                <p class="card-title small fw-semibold mb-2">
-                                    Smartphone XIAOMI Redmi 13C (6.74'' - 8GB - 256GB - Preto)
-                                </p>
-                                <h5 class="fw-bold text-dark mb-4">139,99€</h5>
-                                <div class="d-flex justify-content-end mt-auto">
-                                    <a href="#" class="text-danger small fw-bold remover-link">Remover</a>
+                    <?php if (!empty($cartItems)): ?>
+                        <?php foreach ($cartItems as $item): ?>
+                            <div class="col-lg-4 col-md-6 col-sm-6">
+                                <div class="card h-100 shadow-sm d-flex flex-column">
+                                    <div class="position-relative">
+                                        <img src="<?= $item->phone->phone_image ?? 'https://via.placeholder.com/200' ?>" class="card-img-top p-3" alt="Product Image">
+                                    </div>
+                                    <div class="card-body text-center d-flex flex-column">
+                                        <p class="card-title small fw-semibold mb-2">
+                                            <?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
+                                        </p>
+                                        <h5 class="fw-bold text-dark mb-4"><?= Html::encode($item->phone->phone_price) ?>€</h5>
+                                        <p>Quantidade: <?= $item->quantidade ?></p>
+                                        <div class="d-flex justify-content-end mt-auto">
+                                            <?= Html::beginForm(['site/remove-from-cart'], 'post') ?>
+                                                <?= Html::hiddenInput('cart_id', $item->carrinho_id) ?>
+                                                <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+                                                <button type="submit" class="text-danger small fw-bold btn btn-link remover-link">Remover</button>
+                                            <?= Html::endForm() ?>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <!-- Repita outros itens aqui -->
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="text-muted text-center">Seu carrinho está vazio.</p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -47,10 +58,16 @@ $this->registerCssFile('@web/css/carrinho.css');
                 <div class="card-body">
                     <h2 class="fs-5 fw-bold mb-4">Resumo do Pedido</h2>
                     <ul class="list-group mb-3">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Motorola razr 2024</span>
-                            <span>499.99€</span>
-                        </li>
+                        <?php 
+                        $total = 0;
+                        foreach ($cartItems as $item): 
+                            $total += $item->phone->phone_price * $item->quantidade;
+                        ?>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><?= Html::encode($item->phone->phone_brand . ' ' . $item->phone->phone_model) ?></span>
+                                <span><?= Html::encode($item->phone->phone_price * $item->quantidade) ?>€</span>
+                            </li>
+                        <?php endforeach; ?>
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             <span>Custos de Entrega</span>
                             <span>10.00€</span>
@@ -58,7 +75,7 @@ $this->registerCssFile('@web/css/carrinho.css');
                     </ul>
                     <div class="d-flex justify-content-between fw-bold fs-5">
                         <span>Total</span>
-                        <span>509.99€</span>
+                        <span><?= Html::encode($total + 10) ?>€</span>
                     </div>
                     <button class="btn btn-dark w-100 mt-4">Ir para Compra</button>
                 </div>
