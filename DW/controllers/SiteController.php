@@ -14,6 +14,7 @@ use app\models\Carrinho;
 use app\models\Phones;
 use yii\db\ActiveRecord;
 use yii\web\IdentityInterface;
+use yii\web\UploadedFile;
 
 class SiteController extends Controller
 {
@@ -70,24 +71,24 @@ class SiteController extends Controller
     }
 
     public function actionLogin()
-{
-    if (!Yii::$app->user->isGuest) {
-        return $this->goHome();
-    }
-
-    $model = new LoginForm();
-
-    if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-        $user = $model->getUser();
-
-        if ($user) {
-            Yii::$app->user->login($user, 3600 * 24 * 30); // Login por 30 dias
-            return $this->goBack();
+    {
+        if (!Yii::$app->user->isGuest) {
+            return $this->goHome();
         }
-    }
 
-    return $this->render('login', ['model' => $model]);
-}
+        $model = new LoginForm();
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            $user = $model->getUser();
+
+            if ($user) {
+                Yii::$app->user->login($user, 3600 * 24 * 30); // Login por 30 dias
+                return $this->goBack();
+            }
+        }
+
+        return $this->render('login', ['model' => $model]);
+    }
 
 
     /**
@@ -96,12 +97,12 @@ class SiteController extends Controller
      * @return Response
      */
     public function actionLogout()
-{
-    if (!Yii::$app->user->isGuest) {
-        Yii::$app->user->logout();
+    {
+        if (!Yii::$app->user->isGuest) {
+            Yii::$app->user->logout();
+        }
+        return $this->goHome(); // Redireciona para a página inicial
     }
-    return $this->goHome(); // Redireciona para a página inicial
-}
 
 
     /**
@@ -131,12 +132,12 @@ class SiteController extends Controller
     {
         return $this->render('about');
     }
-    
+
     public function actionRegister()
     {
         $model = new Users();
         $model->scenario = 'register'; // Define o cenário como 'register'
-    
+
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->save()) {
                 Yii::$app->session->setFlash('success', 'Usuário registrado com sucesso!');
@@ -145,64 +146,64 @@ class SiteController extends Controller
                 Yii::$app->session->setFlash('error', 'Erro ao salvar o usuário.');
             }
         }
-    
+
         return $this->render('register', ['model' => $model]);
     }
-    
+
 
 
 
     public function actionCatalogo()
-{
-    $query = Phones::find()
-        ->joinWith(['color', 'condition', 'ram', 'storage']); // Relaciona tabelas auxiliares
+    {
+        $query = Phones::find()
+            ->joinWith(['color', 'condition', 'ram', 'storage']); // Relaciona tabelas auxiliares
 
-    // Filtro de Preço
-    $price = Yii::$app->request->get('price');
-    if (!empty($price)) {
-        $query->andWhere(['<=', 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
+        // Filtro de Preço
+        $price = Yii::$app->request->get('price');
+        if (!empty($price)) {
+            $query->andWhere(['<=', 'CAST(phone_price AS DECIMAL(10, 2))', $price]);
+        }
+
+        // Filtro de RAM
+        $rams = Yii::$app->request->get('ram');
+        if (!empty($rams)) {
+            $query->andWhere(['IN', 'ram.ram_name', $rams]);
+        }
+
+        // Filtro de Armazenamento
+        $storages = Yii::$app->request->get('storage');
+        if (!empty($storages)) {
+            $query->andWhere(['IN', 'storage.storage_name', $storages]);
+        }
+
+        // Filtro de Estado (Bateria ou Condição Geral)
+        $conditions = Yii::$app->request->get('condition');
+        if (!empty($conditions)) {
+            $query->andWhere(['IN', 'condition.condition_name', $conditions]);
+        }
+
+        // Filtro de Cor
+        $colors = Yii::$app->request->get('color');
+        if (!empty($colors)) {
+            $query->andWhere(['IN', 'color.color_name', $colors]);
+        }
+
+        // Filtro de Câmera Principal
+        $cameraOptions = Yii::$app->request->get('camera');
+        if (!empty($cameraOptions)) {
+            $query->andWhere(['IN', 'phone_pcamera', $cameraOptions]);
+        }
+
+        // Filtro de Bateria
+        $batteryStates = Yii::$app->request->get('battery');
+        if (!empty($batteryStates)) {
+            $query->andWhere(['IN', 'phone_battery', $batteryStates]);
+        }
+
+        $phones = $query->all();
+
+        return $this->render('catalogo', ['phones' => $phones]);
     }
-
-    // Filtro de RAM
-    $rams = Yii::$app->request->get('ram');
-    if (!empty($rams)) {
-        $query->andWhere(['IN', 'ram.ram_name', $rams]);
-    }
-
-    // Filtro de Armazenamento
-    $storages = Yii::$app->request->get('storage');
-    if (!empty($storages)) {
-        $query->andWhere(['IN', 'storage.storage_name', $storages]);
-    }
-
-    // Filtro de Estado (Bateria ou Condição Geral)
-    $conditions = Yii::$app->request->get('condition');
-    if (!empty($conditions)) {
-        $query->andWhere(['IN', 'condition.condition_name', $conditions]);
-    }
-
-    // Filtro de Cor
-    $colors = Yii::$app->request->get('color');
-    if (!empty($colors)) {
-        $query->andWhere(['IN', 'color.color_name', $colors]);
-    }
-
-    // Filtro de Câmera Principal
-    $cameraOptions = Yii::$app->request->get('camera');
-    if (!empty($cameraOptions)) {
-        $query->andWhere(['IN', 'phone_pcamera', $cameraOptions]);
-    }
-
-    // Filtro de Bateria
-    $batteryStates = Yii::$app->request->get('battery');
-    if (!empty($batteryStates)) {
-        $query->andWhere(['IN', 'phone_battery', $batteryStates]);
-    }
-
-    $phones = $query->all();
-
-    return $this->render('catalogo', ['phones' => $phones]);
-}
 
     public function actionComparar()
     {
@@ -224,7 +225,7 @@ class SiteController extends Controller
     {
         $user = Users::findOne(Yii::$app->user->id); // Carrega o utilizador autenticado
         $user->scenario = 'update'; // Define o cenário como 'update'
-    
+
         if (Yii::$app->request->isPost && $user->load(Yii::$app->request->post()) && $user->validate()) {
             if ($user->save()) {
                 Yii::$app->session->setFlash('success', 'Perfil atualizado com sucesso.');
@@ -232,73 +233,117 @@ class SiteController extends Controller
                 Yii::$app->session->setFlash('error', 'Erro ao atualizar o perfil.');
             }
         }
-    
+
         return $this->render('perfil', ['user' => $user]);
     }
-    
-    
-    
 
-public function actionAddToCart()
-{
-    if (Yii::$app->user->isGuest) {
-        return $this->redirect(['site/login']);
-    }
 
-    $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
-    $phoneId = Yii::$app->request->post('phone_id');
 
-    if ($phoneId) {
-        $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
 
-        if ($cartItem) {
-            // Se o item já está no carrinho, aumente a quantidade
-            $cartItem->quantidade += 1;
-        } else {
-            // Caso contrário, adicione um novo item ao carrinho
-            $cartItem = new Carrinho();
-            $cartItem->users_id = $userId;
-            $cartItem->phones_id = $phoneId;
-            $cartItem->quantidade = 1;
+    public function actionAddToCart()
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->redirect(['site/login']);
         }
 
-        if ($cartItem->save()) {
-            Yii::$app->session->setFlash('success', 'Produto adicionado ao carrinho!');
-        } else {
-            Yii::$app->session->setFlash('error', 'Erro ao adicionar o produto ao carrinho.');
+        $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
+        $phoneId = Yii::$app->request->post('phone_id');
+
+        if ($phoneId) {
+            $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
+
+            if ($cartItem) {
+                // Se o item já está no carrinho, aumente a quantidade
+                $cartItem->quantidade += 1;
+            } else {
+                // Caso contrário, adicione um novo item ao carrinho
+                $cartItem = new Carrinho();
+                $cartItem->users_id = $userId;
+                $cartItem->phones_id = $phoneId;
+                $cartItem->quantidade = 1;
+            }
+
+            if ($cartItem->save()) {
+                Yii::$app->session->setFlash('success', 'Produto adicionado ao carrinho!');
+            } else {
+                Yii::$app->session->setFlash('error', 'Erro ao adicionar o produto ao carrinho.');
+            }
         }
+
+        return $this->redirect(['site/catalogo']);
     }
 
-    return $this->redirect(['site/catalogo']);
-}
+    public function actionCarrinho()
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->redirect(['site/login']);
+        }
 
-public function actionCarrinho()
-{
-    if (Yii::$app->user->isGuest) {
-        return $this->redirect(['site/login']);
+        $userId = Yii::$app->user->id;
+        $cartItems = Carrinho::find()->where(['users_id' => $userId])->with('phone')->all();
+
+        return $this->render('carrinho', ['cartItems' => $cartItems]);
     }
 
-    $userId = Yii::$app->user->id;
-    $cartItems = Carrinho::find()->where(['users_id' => $userId])->with('phone')->all();
+    public function actionFinalizarCompra()
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->redirect(['site/login']);
+        }
 
-    return $this->render('carrinho', ['cartItems' => $cartItems]);
-}
+        $userId = Yii::$app->user->id;
 
-public function actionFinalizarCompra()
-{
-    if (Yii::$app->user->isGuest) {
-        return $this->redirect(['site/login']);
+        // Limpar o carrinho
+        Carrinho::deleteAll(['users_id' => $userId]);
+
+        // Redirecionar com mensagem de sucesso
+        Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso!');
+
+        return $this->redirect(['site/index']);
     }
 
-    $userId = Yii::$app->user->id;
-
-    // Limpar o carrinho
-    Carrinho::deleteAll(['users_id' => $userId]);
-
-    // Redirecionar com mensagem de sucesso
-    Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso!');
-
-    return $this->redirect(['site/index']);
+    public function actionUploadProfilePicture()
+    {
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+    
+        // Obtenha o usuário autenticado
+        $user = Yii::$app->user->identity;
+    
+        // Verifique se o usuário está autenticado
+        if (Yii::$app->user->isGuest || !$user instanceof \app\models\Users) {
+            return ['success' => false, 'message' => 'Usuário não autenticado ou inválido.'];
+        }
+    
+        // Obtenha o arquivo enviado
+        $file = UploadedFile::getInstanceByName('profile_picture');
+        if (!$file) {
+            return ['success' => false, 'message' => 'Nenhum arquivo foi enviado.'];
+        }
+    
+        // Gere o caminho do arquivo
+        $fileName = Yii::$app->security->generateRandomString() . '.' . $file->extension;
+        $filePath = 'uploads/' . $fileName;
+    
+        // Salve o arquivo no diretório 'uploads/'
+        if ($file->saveAs($filePath)) {
+            // Atualize o atributo profile_picture no modelo do usuário
+            $user->profile_picture = $fileName; // Apenas o nome do arquivo, para facilitar o acesso posterior
+    
+            // Salve as alterações no banco de dados
+            if ($user->save(false)) { // 'false' desativa a validação (certifique-se de que o modelo está correto)
+                return [
+                    'success' => true,
+                    'profile_picture_url' => Yii::getAlias('@web/' . $filePath),
+                    'message' => 'Foto de perfil atualizada com sucesso.'
+                ];
+            } else {
+                // Log de erros caso o salvamento falhe
+                Yii::error('Erro ao salvar no banco de dados: ' . print_r($user->getErrors(), true), __METHOD__);
+                return ['success' => false, 'message' => 'Erro ao salvar as alterações no banco de dados.'];
+            }
+        }
+    
+        // Caso o salvamento do arquivo falhe
+        return ['success' => false, 'message' => 'Erro ao salvar o arquivo no servidor.'];
+    }
 }
-
-} 

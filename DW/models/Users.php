@@ -23,6 +23,7 @@ class Users extends ActiveRecord implements IdentityInterface
             [['username', 'userapelido', 'user_mail'], 'required'], // Sempre obrigatório
             ['user_mail', 'email'], // Validar formato do e-mail
             ['user_mail', 'unique'], // Garantir e-mails únicos
+            ['profile_picture', 'string', 'max' => 255],
     
             // Regras para 'user_pwd'
             ['user_pwd', 'required', 'on' => 'register', 'message' => 'Por favor, insira uma senha.'], // Obrigatório no registro
