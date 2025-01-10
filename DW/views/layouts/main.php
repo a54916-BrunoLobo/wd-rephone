@@ -14,7 +14,6 @@ AppAsset::register($this);
 
 $this->registerJsFile('@web/js/jquery.min.js', ['position' => \yii\web\View::POS_HEAD]);
 
-
 $this->registerCsrfMetaTags();
 $this->registerMetaTag(['charset' => Yii::$app->charset], 'charset');
 $this->registerMetaTag(['name' => 'viewport', 'content' => 'width=device-width, initial-scale=1, shrink-to-fit=no']);

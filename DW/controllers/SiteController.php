@@ -205,10 +205,51 @@ class SiteController extends Controller
         return $this->render('catalogo', ['phones' => $phones]);
     }
 
-    public function actionComparar()
-    {
-        return $this->render('comparar');
+    public function actionGetPhoneDetails($id)
+{
+    Yii::info("AJAX request received for Phone ID: $id", __METHOD__);
+    Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+    $phone = Phones::find()
+        ->where(['phone_id' => $id])
+        ->with(['color', 'condition', 'ram', 'storage'])
+        ->asArray()
+        ->one();
+
+    if ($phone) {
+        return ['success' => true, 'data' => $phone];
     }
+
+    return ['success' => false, 'message' => 'Phone not found'];
+}
+
+public function actionComparar()
+{
+    // Fetch all phones to populate dropdowns
+    $phones = Phones::find()->all();
+
+    // Initialize selected phones for comparison
+    $selectedPhones = [];
+
+    // Check if the user submitted phone selections
+    $request = Yii::$app->request;
+    if ($request->isPost) {
+        $phoneIds = $request->post('phone_ids', []);
+
+        if (!empty($phoneIds)) {
+            $selectedPhones = Phones::find()
+                ->where(['phone_id' => $phoneIds])
+                ->with(['color', 'condition', 'ram', 'storage'])
+                ->all();
+        }
+    }
+
+    // Render the comparar view with phones and selectedPhones
+    return $this->render('comparar', [
+        'phones' => $phones,
+        'selectedPhones' => $selectedPhones,
+    ]);
+}
 
     public function actionDet_ent()
     {
