@@ -156,7 +156,7 @@ class SiteController extends Controller
     public function actionCatalogo()
     {
         $query = Phones::find()
-            ->joinWith(['color', 'condition', 'ram', 'storage']); // Relaciona tabelas auxiliares
+            ->joinWith(['color', 'condition', 'ram', 'storage'], true, 'LEFT JOIN'); // Relaciona tabelas auxiliares
     
         // Palavra-chave da pesquisa
         $keyword = Yii::$app->request->get('search');
@@ -306,23 +306,23 @@ public function actionDet_tele($id)
             return $this->redirect(['site/login']);
         }
     
-        $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
+        $userId = Yii::$app->user->id;
         $phoneId = Yii::$app->request->post('phone_id');
-        $quantity = Yii::$app->request->post('quantity', 1); // Obtém a quantidade enviada (padrão 1)
+        $quantity = Yii::$app->request->post('quantity', 1);
     
         if ($phoneId) {
-            // Verifica se o item já está no carrinho
+            // Check for existing cart entry
             $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
     
             if ($cartItem) {
-                // Incrementa a quantidade existente
+                // Update quantity if the item exists
                 $cartItem->quantidade += $quantity;
             } else {
-                // Cria um novo item no carrinho
+                // Create a new cart entry
                 $cartItem = new Carrinho();
                 $cartItem->users_id = $userId;
                 $cartItem->phones_id = $phoneId;
-                $cartItem->quantidade = $quantity; // Define a quantidade enviada
+                $cartItem->quantidade = $quantity;
             }
     
             if ($cartItem->save()) {
@@ -336,6 +336,7 @@ public function actionDet_tele($id)
     
         return $this->redirect(['site/catalogo']);
     }
+    
     
     
 
