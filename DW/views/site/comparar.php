@@ -20,7 +20,7 @@ $this->registerCssFile('@web/css/comparar.css');
                     <select class="form-select phone-dropdown mb-4" data-target="#phone-details-<?= $i ?>">
                         <option value="" selected>Selecione um telefone</option>
                         <?php foreach ($phones as $phone): ?>
-                            <option value="<?= $phone->phone_id ?>"><?= $phone->phone_model ?></option>
+                            <option value="<?= $phone->phone_id ?>"><?= $phone->phone_brand . ' ' . $phone->phone_model ?></option>
                         <?php endforeach; ?>
                     </select>
 
