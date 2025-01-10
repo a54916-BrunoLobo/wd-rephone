@@ -18,7 +18,10 @@ $this->registerCssFile('@web/css/perfil.css');
                 <div class="d-flex align-items-center">
                     <img src="https://via.placeholder.com/100" alt="Profile Picture" class="rounded-circle me-3" style="width: 100px; height: 100px;">
                     <div>
-                        <h5 class="mb-0"><?= Html::encode($user->username) ?></h5>
+                        <div class="d-flex align-items-center">
+                            <h5 class="mb-0 me-2"><?= Html::encode($user->username) ?></h5>
+                            <h5 class="mb-0"><?= Html::encode($user->userapelido) ?></h5>
+                        </div>
                         <p class="text-muted mb-0"><?= Html::encode($user->user_mail) ?></p>
                     </div>
                 </div>
@@ -28,19 +31,19 @@ $this->registerCssFile('@web/css/perfil.css');
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <?= $form->field($user, 'username')->textInput(['class' => 'form-control'])->label('Nome')?>
+                    <?= $form->field($user, 'username')->textInput(['class' => 'form-control'])->label('Nome') ?>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <?= $form->field($user, 'userapelido')->textInput(['type' => 'form-control'])->label('Apelido')?>
+                    <?= $form->field($user, 'userapelido')->textInput(['type' => 'form-control'])->label('Apelido') ?>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <?= $form->field($user, 'user_mail')->textInput(['class' => 'form-control'])->label('Email')?>
+                    <?= $form->field($user, 'user_mail')->textInput(['class' => 'form-control'])->label('Email') ?>
                 </div>
                 <div class="col-md-6 mb-3">
-    <?= $form->field($user, 'user_pwd')
-        ->passwordInput(['class' => 'form-control', 'placeholder' => 'Deixe em branco para não alterar a senha'])
-        ->label('Nova Palavra-Passe') ?>
-</div>
+                    <?= $form->field($user, 'user_pwd')
+                        ->passwordInput(['class' => 'form-control', 'placeholder' => 'Deixe em branco para não alterar a senha'])
+                        ->label('Nova Palavra-Passe') ?>
+                </div>
 
 
 
