@@ -133,20 +133,22 @@ class SiteController extends Controller
     }
     
     public function actionRegister()
-{
-    $model = new Users();
-
-    if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-        if ($model->save()) {
-            Yii::$app->session->setFlash('success', 'Usuário registrado com sucesso!');
-            return $this->redirect(['site/login']);
-        } else {
-            Yii::$app->session->setFlash('error', 'Erro ao salvar o usuário.');
+    {
+        $model = new Users();
+        $model->scenario = 'register'; // Define o cenário como 'register'
+    
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', 'Usuário registrado com sucesso!');
+                return $this->redirect(['site/login']);
+            } else {
+                Yii::$app->session->setFlash('error', 'Erro ao salvar o usuário.');
+            }
         }
+    
+        return $this->render('register', ['model' => $model]);
     }
-
-    return $this->render('register', ['model' => $model]);
-}
+    
 
 
 
@@ -219,19 +221,23 @@ class SiteController extends Controller
 
 
     public function actionPerfil()
-{
-    $user = Users::findOne(Yii::$app->user->id); // Carrega o utilizador autenticado
-
-    if (Yii::$app->request->isPost && $user->load(Yii::$app->request->post()) && $user->validate()) {
-        if ($user->save()) {
-            Yii::$app->session->setFlash('success', 'Perfil atualizado com sucesso.');
-        } else {
-            Yii::$app->session->setFlash('error', 'Erro ao atualizar o perfil.');
+    {
+        $user = Users::findOne(Yii::$app->user->id); // Carrega o utilizador autenticado
+        $user->scenario = 'update'; // Define o cenário como 'update'
+    
+        if (Yii::$app->request->isPost && $user->load(Yii::$app->request->post()) && $user->validate()) {
+            if ($user->save()) {
+                Yii::$app->session->setFlash('success', 'Perfil atualizado com sucesso.');
+            } else {
+                Yii::$app->session->setFlash('error', 'Erro ao atualizar o perfil.');
+            }
         }
+    
+        return $this->render('perfil', ['user' => $user]);
     }
-
-    return $this->render('perfil', ['user' => $user]);
-}
+    
+    
+    
 
 public function actionAddToCart()
 {

@@ -28,11 +28,23 @@ $this->registerCssFile('@web/css/perfil.css');
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <?= $form->field($user, 'username')->textInput(['class' => 'form-control']) ?>
+                    <?= $form->field($user, 'username')->textInput(['class' => 'form-control'])->label('Nome')?>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <?= $form->field($user, 'user_mail')->textInput(['type' => 'email', 'class' => 'form-control']) ?>
+                    <?= $form->field($user, 'userapelido')->textInput(['type' => 'form-control'])->label('Apelido')?>
                 </div>
+                <div class="col-md-6 mb-3">
+                    <?= $form->field($user, 'user_mail')->textInput(['class' => 'form-control'])->label('Email')?>
+                </div>
+                <div class="col-md-6 mb-3">
+    <?= $form->field($user, 'user_pwd')
+        ->passwordInput(['class' => 'form-control', 'placeholder' => 'Deixe em branco para não alterar a senha'])
+        ->label('Nova Palavra-Passe') ?>
+</div>
+
+
+
+
             </div>
 
             <div class="text-end">
