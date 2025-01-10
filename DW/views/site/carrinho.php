@@ -38,9 +38,9 @@ $this->registerCssFile('@web/css/carrinho.css');
                                         <p>Quantidade: <?= $item->quantidade ?></p>
                                         <div class="d-flex justify-content-end mt-auto">
                                             <?= Html::beginForm(['site/remove-from-cart'], 'post') ?>
-                                                <?= Html::hiddenInput('cart_id', $item->carrinho_id) ?>
-                                                <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
-                                                <button type="submit" class="text-danger small fw-bold btn btn-link remover-link">Remover</button>
+                                            <?= Html::hiddenInput('cart_id', $item->carrinho_id) ?>
+                                            <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+                                            <button type="submit" class="text-danger small fw-bold btn btn-link remover-link">Remover</button>
                                             <?= Html::endForm() ?>
                                         </div>
                                     </div>
@@ -58,9 +58,9 @@ $this->registerCssFile('@web/css/carrinho.css');
                 <div class="card-body">
                     <h2 class="fs-5 fw-bold mb-4">Resumo do Pedido</h2>
                     <ul class="list-group mb-3">
-                        <?php 
+                        <?php
                         $total = 0;
-                        foreach ($cartItems as $item): 
+                        foreach ($cartItems as $item):
                             $total += $item->phone->phone_price * $item->quantidade;
                         ?>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -77,7 +77,15 @@ $this->registerCssFile('@web/css/carrinho.css');
                         <span>Total</span>
                         <span><?= Html::encode($total + 10) ?>€</span>
                     </div>
-                    <button class="btn btn-dark w-100 mt-4">Ir para Compra</button>
+                    <?= Html::beginForm(['site/det_ent'], 'post') ?>
+    <?php foreach ($cartItems as $item): ?>
+        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][name]', $item->phone->phone_brand . ' ' . $item->phone->phone_model) ?>
+        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][price]', $item->phone->phone_price) ?>
+        <?= Html::hiddenInput('cart_items[' . $item->phones_id . '][quantity]', $item->quantidade) ?>
+    <?php endforeach; ?>
+    <button type="submit" class="btn btn-dark w-100 mt-4">Ir para Compra</button>
+<?= Html::endForm() ?>
+
                 </div>
             </div>
         </div>

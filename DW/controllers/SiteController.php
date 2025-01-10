@@ -278,4 +278,21 @@ public function actionCarrinho()
     return $this->render('carrinho', ['cartItems' => $cartItems]);
 }
 
+public function actionFinalizarCompra()
+{
+    if (Yii::$app->user->isGuest) {
+        return $this->redirect(['site/login']);
+    }
+
+    $userId = Yii::$app->user->id;
+
+    // Limpar o carrinho
+    Carrinho::deleteAll(['users_id' => $userId]);
+
+    // Redirecionar com mensagem de sucesso
+    Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso!');
+
+    return $this->redirect(['site/index']);
+}
+
 } 

@@ -120,3 +120,9 @@ $isLoggedIn = !Yii::$app->user->isGuest;
         </div>
     </div>
 </main>
+
+<?php if (Yii::$app->session->hasFlash('success')): ?>
+    <div class="alert alert-success text-center">
+        <?= Yii::$app->session->getFlash('success') ?>
+    </div>
+<?php endif; ?>

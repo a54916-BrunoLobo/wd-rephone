@@ -56,7 +56,14 @@ $this->registerCssFile('@web/css/global.css');
                     <button class="btn btn-outline-secondary w-100 mb-2">Multibanco</button>
                     <button class="btn btn-outline-secondary w-100">Mbway</button>
                 </div>
-                <button class="btn btn-dark w-100 mt-4">Finalizar Compra</button>
+                <button class="btn btn-dark w-100 mt-4" onclick="finalizarCompra()">Finalizar Compra</button>
+
+<script>
+function finalizarCompra() {
+    window.location.href = "<?= Url::to(['site/finalizar-compra']) ?>";
+}
+</script>
+
             </div>
         </div>
     </div>
