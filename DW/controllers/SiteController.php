@@ -232,13 +232,10 @@ class SiteController extends Controller
 
     public function actionComparar()
     {
-        // Fetch all phones to populate dropdowns
         $phones = Phones::find()->all();
 
-        // Initialize selected phones for comparison
-        $selectedPhones = [];
+        $selectedPhoneId = Yii::$app->request->post('phone_id', null);
 
-        // Check if the user submitted phone selections
         $request = Yii::$app->request;
         if ($request->isPost) {
             $phoneIds = $request->post('phone_ids', []);
@@ -251,10 +248,9 @@ class SiteController extends Controller
             }
         }
 
-        // Render the comparar view with phones and selectedPhones
         return $this->render('comparar', [
             'phones' => $phones,
-            'selectedPhones' => $selectedPhones,
+            'selectedPhoneId' => $selectedPhoneId,
         ]);
     }
 
@@ -262,7 +258,7 @@ class SiteController extends Controller
     {
         $phone = Phones::find()
             ->where(['phone_id' => $id])
-            ->with(['color', 'condition', 'ram', 'storage']) // Ensure related tables are joined
+            ->with(['color', 'condition', 'ram', 'storage'])
             ->one();
 
         if (!$phone) {
@@ -279,7 +275,7 @@ class SiteController extends Controller
     public function actionPerfil()
     {
         $user = Users::findOne(Yii::$app->user->id); // Carrega o utilizador autenticado
-        $user->scenario = 'update'; // Define o cenário como 'update'
+        $user->scenario = 'update';
 
         if (Yii::$app->request->isPost && $user->load(Yii::$app->request->post()) && $user->validate()) {
             if ($user->save()) {
@@ -306,14 +302,14 @@ class SiteController extends Controller
         $quantity = Yii::$app->request->post('quantity', 1);
 
         if ($phoneId) {
-            // Check for existing cart entry
+
             $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
 
             if ($cartItem) {
-                // Update quantity if the item exists
+
                 $cartItem->quantidade += $quantity;
             } else {
-                // Create a new cart entry
+
                 $cartItem = new Carrinho();
                 $cartItem->users_id = $userId;
                 $cartItem->phones_id = $phoneId;
@@ -364,18 +360,14 @@ class SiteController extends Controller
             return $this->redirect(['site/carrinho']);
         }
 
-        // Processar a compra (exemplo: registrar um pedido, enviar e-mail, etc.)
-        // Aqui você pode adicionar lógica adicional, como salvar em uma tabela de pedidos (orders)
-
-        // Após processar, limpa o carrinho
         foreach ($cartItems as $item) {
-            $item->delete(); // Remove cada item do carrinho
+            $item->delete();
         }
 
-        // Define a mensagem de sucesso
+
         Yii::$app->session->setFlash('success', 'Compra finalizada com sucesso! Obrigado por comprar conosco.');
 
-        // Redireciona para a página inicial
+
         return $this->redirect(['site/index']);
     }
 
@@ -398,30 +390,29 @@ class SiteController extends Controller
             return ['success' => false, 'message' => 'Nenhum arquivo foi enviado.'];
         }
 
-        // Gere o caminho do arquivo
         $fileName = Yii::$app->security->generateRandomString() . '.' . $file->extension;
         $filePath = 'uploads/' . $fileName;
 
         // Salve o arquivo no diretório 'uploads/'
         if ($file->saveAs($filePath)) {
-            // Atualize o atributo profile_picture no modelo do usuário
-            $user->profile_picture = $fileName; // Apenas o nome do arquivo, para facilitar o acesso posterior
+
+            $user->profile_picture = $fileName;
 
             // Salve as alterações no banco de dados
-            if ($user->save(false)) { // 'false' desativa a validação (certifique-se de que o modelo está correto)
+            if ($user->save(false)) {
                 return [
                     'success' => true,
                     'profile_picture_url' => Yii::getAlias('@web/' . $filePath),
                     'message' => 'Foto de perfil atualizada com sucesso.'
                 ];
             } else {
-                // Log de erros caso o salvamento falhe
+
                 Yii::error('Erro ao salvar no banco de dados: ' . print_r($user->getErrors(), true), __METHOD__);
                 return ['success' => false, 'message' => 'Erro ao salvar as alterações no banco de dados.'];
             }
         }
 
-        // Caso o salvamento do arquivo falhe
+
         return ['success' => false, 'message' => 'Erro ao salvar o arquivo no servidor.'];
     }
 

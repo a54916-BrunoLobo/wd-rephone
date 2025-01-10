@@ -19,7 +19,7 @@ $this->registerCssFile('@web/css/carrinho.css');
 
 <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="row w-100 justify-content-center">
-        <!-- Cart Items with Horizontal Scroll -->
+
         <div class="col-lg-8 mb-4">
             <div class="card shadow-sm p-4" id="product-list">
                 <h2 class="fw-bold mb-4">O meu carrinho</h2>
@@ -57,7 +57,6 @@ $this->registerCssFile('@web/css/carrinho.css');
             </div>
         </div>
 
-        <!-- Order Summary -->
         <div class="col-lg-4 align-self-center">
             <div class="card shadow-sm">
                 <div class="card-body">

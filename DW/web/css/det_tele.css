@@ -1,6 +1,6 @@
 html, body {
   height: 100%;
-  background-color: #f8f9fa; /* Tom mais claro para contraste */
+  background-color: #f8f9fa; 
   font-family: "Inter", sans-serif;
 }
 
@@ -15,8 +15,8 @@ html, body {
 }
 
 .carousel-item img {
-  max-height: 400px; /* Limitar altura */
-  object-fit: contain; /* Garantir que a imagem não distorça */
+  max-height: 400px; 
+  object-fit: contain; 
 }
 
 h3 {
@@ -87,16 +87,15 @@ h4 {
   border: 2px solid #ccc;
   cursor: pointer;
   display: inline-block;
-  margin-right: 10px; /* Adiciona espaçamento entre os círculos */
+  margin-right: 10px; 
 }
 
 .color-circle:hover, .btn-check:checked + .color-circle {
   border-color: black;
-  transform: scale(1.1); /* Pequeno efeito de destaque */
+  transform: scale(1.1); 
   transition: transform 0.2s ease;
 }
 
-/* Remove o último espaçamento para não ultrapassar os limites */
 .color-circle:last-child {
   margin-right: 0;
 }

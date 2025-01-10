@@ -23,10 +23,10 @@ $this->registerCssFile('@web/css/perfil.css');
                 <div class="d-flex align-items-center">
                     <label for="profilePictureInput" class="position-relative" style="cursor: pointer;">
                         <?php
-                        // Check if the profile picture exists
+
                         $profilePicturePath = Yii::getAlias('@web/uploads/') . $user->profile_picture;
                         if (!$user->profile_picture || !file_exists(Yii::getAlias('@webroot/uploads/') . $user->profile_picture)) {
-                            $profilePicturePath = Yii::getAlias('@web/uploads/placeholder.jpg'); // Use placeholder
+                            $profilePicturePath = Yii::getAlias('@web/uploads/placeholder.jpg'); // placeholder
                         }
                         ?>
                         <img id="profilePicture"

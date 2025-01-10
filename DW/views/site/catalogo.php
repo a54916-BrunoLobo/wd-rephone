@@ -164,21 +164,21 @@ $this->registerCssFile('@web/css/catalogo.css');
 
         <section class="col-lg-9 col-md-8">
             <div class="row mb-4">
-    <div class="col-12">
-        <?= Html::beginForm(['site/catalogo'], 'get') ?>
-        <input type="search" name="search" class="form-control" placeholder="Pesquisar por telemóveis..." value="<?= Html::encode(Yii::$app->request->get('search', '')) ?>">
-        <?= Html::endForm() ?>
-    </div>
-</div> 
+                <div class="col-12">
+                    <?= Html::beginForm(['site/catalogo'], 'get') ?>
+                    <input type="search" name="search" class="form-control" placeholder="Pesquisar por telemóveis..." value="<?= Html::encode(Yii::$app->request->get('search', '')) ?>">
+                    <?= Html::endForm() ?>
+                </div>
+            </div>
             <div class="row g-3">
                 <?php if (!empty($phones)): ?>
                     <?php foreach ($phones as $phone): ?>
                         <div class="col-lg-3 col-md-6 col-sm-6">
                             <div class="card h-100 shadow-sm">
-                                <div class="position-relative" 
-                                     style="cursor: pointer;" 
-                                     onclick="window.location.href='<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>'">
-                                     <img src="<?= Url::to('@web/' . $phone->phone_image) ?>" class="card-img-top p-3" alt="Imagem do Produto" style="width: 200px; height: 200px;">
+                                <div class="position-relative"
+                                    style="cursor: pointer;"
+                                    onclick="window.location.href='<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>'">
+                                    <img src="<?= Url::to('@web/' . $phone->phone_image) ?>" class="card-img-top p-3" alt="Imagem do Produto" style="width: 200px; height: 200px;">
                                     <!-- Badge de Desconto -->
                                     <?php if (!empty($phone->discount)): ?>
                                         <span class="badge bg-danger text-white position-absolute top-0 start-0 m-2">-<?= $phone->discount ?>% off</span>

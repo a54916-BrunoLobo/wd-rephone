@@ -156,7 +156,6 @@ body {
     }
   }
 
-  /* Centralizar mockup para usuários logados */
 .section .mockup-box {
     margin-top: 30px;
 }
@@ -187,23 +186,23 @@ img.img-fluid {
   margin: 0 auto;
 }
 
-/* Ajuste do espaçamento geral entre as seções */
+
 .section {
-  margin-bottom: 150px; /* Reduza o valor conforme necessário */
+  margin-bottom: 150px;
 }
 
-/* Remova o espaçamento desnecessário da última seção */
+
 .section:last-child {
-  margin-bottom: 50px; /* Reduza o valor para aproximar do footer */
+  margin-bottom: 50px; 
 }
 
-/* Ajuste do espaçamento acima da última seção, caso necessário */
+
 .section:last-child {
-  margin-top: 100px; /* Ajuste para equilibrar com o resto das seções */
+  margin-top: 100px; 
 }
 
-/* Ajuste para espaçamento específico (opcional, se o .spacer for usado) */
+
 .spacer {
-  height: 100px; /* Diminua o valor se o espaçamento for excessivo */
+  height: 100px; 
 }
 

@@ -127,7 +127,6 @@
 
     </main>
 
-    <!-- Flash messages -->
     <?php if (Yii::$app->session->hasFlash('success')): ?>
         <div class="alert alert-success text-center">
             <?= Yii::$app->session->getFlash('success') ?>

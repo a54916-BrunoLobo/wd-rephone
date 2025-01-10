@@ -20,14 +20,13 @@ class Users extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'userapelido', 'user_mail'], 'required'], // Sempre obrigatório
-            ['user_mail', 'email'], // Validar formato do e-mail
-            ['user_mail', 'unique'], // Garantir e-mails únicos
+            [['username', 'userapelido', 'user_mail'], 'required'],
+            ['user_mail', 'email'],
+            ['user_mail', 'unique'],
             ['profile_picture', 'string', 'max' => 255],
     
-            // Regras para 'user_pwd'
-            ['user_pwd', 'required', 'on' => 'register', 'message' => 'Por favor, insira uma senha.'], // Obrigatório no registro
-            ['user_pwd', 'string', 'min' => 6], // Senha deve ter pelo menos 6 caracteres (sempre)
+            ['user_pwd', 'required', 'on' => 'register', 'message' => 'Por favor, insira uma senha.'], 
+            ['user_pwd', 'string', 'min' => 6],
         ];
     }
     
@@ -72,7 +71,7 @@ class Users extends ActiveRecord implements IdentityInterface
 
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        return null; // Implementar caso utilize tokens
+        return null;
     }
 
     public function getId()

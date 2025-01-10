@@ -1,5 +1,5 @@
 document.getElementById('profilePictureInput').addEventListener('change', function () {
-    console.log('Evento de mudança acionado!'); // Adicione este log
+    console.log('Evento de mudança acionado!');
     const file = this.files[0];
     if (!file) return;
 

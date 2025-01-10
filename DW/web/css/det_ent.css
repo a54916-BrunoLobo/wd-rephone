@@ -4,18 +4,18 @@ body, html {
     margin: 0;
     padding: 0;
     height: 100%;
-    overflow: hidden; /* Remove o scroll */
+    overflow: hidden;
 }
 
 .container-wrapper {
     display: flex;
-    justify-content: space-around; /* Garante espaço entre os blocos */
-    align-items: center; /* Centraliza os blocos verticalmente */
-    height: calc(100vh - 70px); /* Altura ajustada considerando o cabeçalho */
+    justify-content: space-around;
+    align-items: center;
+    height: calc(100vh - 70px); 
     max-width: 1200px;
     margin: auto;
     padding: 20px;
-    gap: 30px; /* Espaçamento entre os blocos */
+    gap: 30px; 
 }
 
 .form-container {
@@ -23,9 +23,9 @@ body, html {
     border-radius: 8px;
     padding: 30px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    flex: 0 1 65%; /* Largura responsiva */
-    max-height: 90%; /* Limita a altura */
-    overflow-y: auto; /* Adiciona rolagem interna se necessário */
+    flex: 0 1 65%;
+    max-height: 90%;
+    overflow-y: auto; 
 }
 
 .summary-container {
@@ -33,26 +33,23 @@ body, html {
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    flex: 0 1 30%; /* Largura responsiva */
+    flex: 0 1 30%; 
     text-align: center;
-    max-height: 90%; /* Limita a altura */
-    overflow-y: auto; /* Adiciona rolagem interna se necessário */
+    max-height: 90%; 
+    overflow-y: auto; 
 }
 
-/* Ajustes para telas menores */
 @media (max-width: 768px) {
     .container-wrapper {
-        flex-direction: column; /* Empilha os elementos */
-        gap: 20px; /* Reduz o espaçamento entre os blocos */
+        flex-direction: column; 
+        gap: 20px; 
     }
 
     .form-container, .summary-container {
-        width: 100%; /* Alinha largura total */
+        width: 100%; 
     }
 }
 
-
-/* Estilos para os campos de entrada */
 .input-group {
     display: flex;
     justify-content: space-between;

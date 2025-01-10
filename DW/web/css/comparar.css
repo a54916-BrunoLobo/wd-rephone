@@ -157,7 +157,7 @@ footer h5, footer h6 {
 @media (max-width: 768px) {
 
   .navbar-collapse.show .icons-left {
-    justify-content: flex-start; /* Garante alinhamento à esquerda */
+    justify-content: flex-start;
 }
 
   .navbar .btn {

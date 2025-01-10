@@ -14,22 +14,36 @@ $this->registerCssFile('@web/css/comparar.css');
     <h2 class="text-center mb-5" style="font-weight:bold">Compare diferentes Telemóveis ou diferentes Modelos</h2>
 
     <div class="row justify-content-center">
-        <?php for ($i = 0; $i < 2; $i++): ?>
-            <div class="col-md-5 col-sm-6">
-                <div class="text-center">
-                    <select class="form-select phone-dropdown mb-4" data-target="#phone-details-<?= $i ?>">
-                        <option value="" selected>Selecione um telefone</option>
-                        <?php foreach ($phones as $phone): ?>
-                            <option value="<?= $phone->phone_id ?>"><?= $phone->phone_brand . ' ' . $phone->phone_model ?></option>
-                        <?php endforeach; ?>
-                    </select>
+    <?php for ($i = 0; $i < 2; $i++): ?>
+    <div class="col-md-5 col-sm-6">
+        <div class="text-center">
+            <select class="form-select phone-dropdown mb-4"
+                    data-target="#phone-details-<?= $i ?>">
+                
+                <option value="" <?= !$selectedPhoneId && $i == 0 ? 'selected' : '' ?>>
+                    Selecione um telefone
+                </option>
+                
+                <?php foreach ($phones as $phone): ?>
+                    <option value="<?= $phone->phone_id ?>"
+                        <?php
+                        if ($i === 0 && $selectedPhoneId && $phone->phone_id == $selectedPhoneId) {
+                            echo 'selected';
+                        }
+                        ?>
+                    >
+                        <?= $phone->phone_brand . ' ' . $phone->phone_model ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
 
-                    <div id="phone-details-<?= $i ?>" class="phone-details">
-                        <p>Selecione um telefone para ver os detalhes.</p>
-                    </div>
-                </div>
+            <div id="phone-details-<?= $i ?>" class="phone-details">
+                <p>Selecione um telefone para ver os detalhes.</p>
             </div>
-        <?php endfor; ?>
+        </div>
+    </div>
+<?php endfor; ?>
+
     </div>
 </div>
 
@@ -73,3 +87,13 @@ $('.phone-dropdown').change(function () {
 });
 </script>
 
+<script>
+$(document).ready(function () {
+
+    $('.phone-dropdown').each(function () {
+        if ($(this).val()) {
+            $(this).trigger('change');
+        }
+    });
+});
+</script>
