@@ -169,12 +169,15 @@ $this->registerCssFile('@web/css/catalogo.css');
                 </div>
             </div>
 
+            
             <div class="row g-3">
                 <?php if (!empty($phones)): ?>
                     <?php foreach ($phones as $phone): ?>
                         <div class="col-lg-3 col-md-6 col-sm-6">
                             <div class="card h-100 shadow-sm">
-                                <div class="position-relative">
+                                <div class="position-relative" 
+                                     style="cursor: pointer;" 
+                                     onclick="window.location.href='<?= Url::to(['site/det_tele', 'id' => $phone->phone_id]) ?>'">
                                     <img src="<?= $phone->phone_image ?? 'https://via.placeholder.com/200' ?>" class="card-img-top p-3" alt="Imagem do Produto">
                                     <!-- Badge de Desconto -->
                                     <?php if (!empty($phone->discount)): ?>
@@ -196,6 +199,7 @@ $this->registerCssFile('@web/css/catalogo.css');
                                 </div>
 
                                 <div class="card-footer text-center bg-white">
+                                    <!-- Botão Adicionar -->
                                     <?= Html::beginForm(['site/add-to-cart'], 'post') ?>
                                     <?= Html::hiddenInput('phone_id', $phone->phone_id) ?>
                                     <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
@@ -203,9 +207,14 @@ $this->registerCssFile('@web/css/catalogo.css');
                                         <i class="bi bi-cart"></i> Adicionar
                                     </button>
                                     <?= Html::endForm() ?>
-                                    <button class="btn btn-outline-secondary btn-sm">
+                                    <!-- Botão Comparar -->
+                                    <?= Html::beginForm(['site/comparar'], 'post') ?>
+                                    <?= Html::hiddenInput('phone_id', $phone->phone_id) ?>
+                                    <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
                                         <i class="bi bi-arrow-left-right"></i> Comparar
                                     </button>
+                                    <?= Html::endForm() ?>
                                 </div>
                             </div>
                         </div>

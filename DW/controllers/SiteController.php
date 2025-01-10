@@ -256,10 +256,21 @@ public function actionComparar()
         return $this->render('det_ent');
     }
 
-    public function actionDet_tele()
-    {
-        return $this->render('det_tele');
+    public function actionDet_tele($id)
+{
+    $phone = Phones::find()
+        ->where(['phone_id' => $id])
+        ->with(['color', 'condition', 'ram', 'storage'])
+        ->one();
+
+    if (!$phone) {
+        Yii::$app->session->setFlash('error', 'Produto não encontrado.');
+        return $this->redirect(['site/catalogo']);
     }
+
+    return $this->render('det_tele', ['phone' => $phone]);
+}
+
 
 
     public function actionPerfil()
@@ -289,20 +300,21 @@ public function actionComparar()
     
         $userId = Yii::$app->user->id; // Obtém o ID do usuário autenticado
         $phoneId = Yii::$app->request->post('phone_id');
+        $quantity = Yii::$app->request->post('quantity', 1); // Obtém a quantidade enviada (padrão 1)
     
         if ($phoneId) {
             // Verifica se o item já está no carrinho
             $cartItem = Carrinho::findOne(['users_id' => $userId, 'phones_id' => $phoneId]);
     
             if ($cartItem) {
-                // Incrementa a quantidade
-                $cartItem->quantidade += 1;
+                // Incrementa a quantidade existente
+                $cartItem->quantidade += $quantity;
             } else {
                 // Cria um novo item no carrinho
                 $cartItem = new Carrinho();
                 $cartItem->users_id = $userId;
                 $cartItem->phones_id = $phoneId;
-                $cartItem->quantidade = 1;
+                $cartItem->quantidade = $quantity; // Define a quantidade enviada
             }
     
             if ($cartItem->save()) {
@@ -316,6 +328,7 @@ public function actionComparar()
     
         return $this->redirect(['site/catalogo']);
     }
+    
     
 
     public function actionCarrinho()

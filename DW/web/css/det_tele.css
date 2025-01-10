@@ -1,175 +1,108 @@
 html, body {
-    height: 100%;
+  height: 100%;
+  background-color: #f8f9fa; /* Tom mais claro para contraste */
+  font-family: "Inter", sans-serif;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    background-color: #000000;
-    font-family:"inter";
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-main {
-    flex: 1;
-    font-family: "inter";
-    transform: scale(1.2);
-    transform-origin: top center;
+.carousel-inner {
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.product-image {
-    width: 100%;
-    height: 300px;
-    background-color: black;
-    border-radius: 15px;
+.carousel-item img {
+  max-height: 400px; /* Limitar altura */
+  object-fit: contain; /* Garantir que a imagem não distorça */
 }
 
-.product-carousel {
-    width: 100%;
-    height: 100%;
-    border-radius: 15px;
-    background-color: #000;
-    overflow: hidden;
+h3 {
+  font-size: 1.8rem;
+  font-weight: bold;
 }
 
-.color-circle {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: inline-block;
-    cursor: pointer;
-    border: 2px solid #ccc;
-}
-
-.color-circle:hover {
-    border: 2px solid #000;
-}
-
-.selected {
-    border: 2px solid #000 !important;
+h4 {
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
 .btn-group .btn {
-    font-size: 0.8rem;
-    padding: 10px 10px;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.color-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+}
+
+.color-circle:hover, .btn-check:checked + .color-circle {
+  border-color: black;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .quantity-control button {
-    width: 30px;
-    height: 0px;
+  width: 30px;
+  height: 30px;
 }
 
 .quantity-control input {
-    width: 50px;
-    height: 30px;
-    font-size: 0.9rem;
-    text-align: center;
+  width: 50px;
+  height: 30px;
+  text-align: center;
+  font-size: 1rem;
 }
 
 .btn-cart {
-    font-size: 0.9rem;
-    padding: 10px 20px;
-    border-radius: 5px;
-    margin-top: 10px;
+  font-size: 1rem;
+  padding: 10px 20px;
+  width: 100%;
+  border-radius: 5px;
+  background-color: black;
+  color: white;
+  text-align: center;
+  margin-top: 15px;
 }
 
-  /* FOOTER */
-
-  footer {
-    background-color: #FFFFFF;
-    border-top: 1px solid #e0e0e0;
-    padding: 20px 0;
-    width: 100%;
-    position: relative;
-    bottom: 0;
+.btn-cart:hover {
+  background-color: #333;
 }
-  
-  footer .container {
-    max-width: 1200px;
-  }
-  
-  footer .row {
-    justify-content: space-between;
-  }
-  
-  footer .col-md-3:last-child {
-    text-align: left;
-  }
-  
-  footer ul {
-    padding: 0;
-    list-style: none;
-  }
-  
-  footer ul li {
-    margin-bottom: 8px;
-  }
-  
-  footer h5, footer h6 {
-    margin-bottom: 16px;
-  }
-  
-  .row.justify-content-center {
-    gap: 20px;
-  }
-  
-  .container {
-    max-width: 1400px;
-    margin: 0 auto;
-  
-  }
-  
-  @media (max-width: 768px) {
-        main {
-            transform: scale(1);
-        }
 
-    .container-fluid {
-        padding: 10px;
-    }
+.color-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  display: inline-block;
+  margin-right: 10px; /* Adiciona espaçamento entre os círculos */
+}
 
-    .carousel-inner img {
-        max-height: 300px;
-    }
+.color-circle:hover, .btn-check:checked + .color-circle {
+  border-color: black;
+  transform: scale(1.1); /* Pequeno efeito de destaque */
+  transition: transform 0.2s ease;
+}
 
-    .btn-group .btn {
-        font-size: 12px;
-    }
+/* Remove o último espaçamento para não ultrapassar os limites */
+.color-circle:last-child {
+  margin-right: 0;
+}
 
-    .price-text {
-        font-size: 1.5em;
-    }
-  
-    .navbar-collapse.show .icons-left {
-      justify-content: flex-start;
-  }
-  
-    .navbar .btn {
-      font-size: 10px;
-      gap: 5px;
-    }
-  
-    .col-md-5 {
-      flex: 1 1 calc(50% - 20px);
-      max-width: calc(50% - 20px);
-    }
-  
-    .row.justify-content-center {
-      gap: 10px;
-    }
+.carousel-control-prev-icon, .carousel-control-next-icon{
+  background-color:  black;
+  border-radius: 10%;
+}
 
-    hr {
-      width: 70%;
-    }
-  }
-  
-  @media (max-width: 500px) {
-  
-    .ms-5{
-      margin-left: 0 !important;
-    }
-  
-    .navbar .d-flex {
-      flex-direction: row;
-      justify-content: flex-end;
-    }
-  }
