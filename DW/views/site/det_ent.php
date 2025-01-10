@@ -21,7 +21,7 @@ $this->registerCssFile('@web/css/global.css');
     <!-- Formulário de Detalhes de Entrega -->
     <div class="form-container col-lg-8 mb-4">
         <h3 class="mb-4">Detalhes de Entrega</h3>
-        <form>
+        <form id="deliveryForm">
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="primeiroNome" class="form-label">Primeiro Nome <span class="text-danger">*</span></label>
@@ -39,11 +39,11 @@ $this->registerCssFile('@web/css/global.css');
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="nif" class="form-label">NIF (Opcional)</label>
-                    <input type="text" class="form-control" id="nif" placeholder="123456789">
+                    <input type="text" class="form-control" id="nif" placeholder="123456789" maxlength="9" pattern="\d{9}">
                 </div>
                 <div class="col-md-6">
                     <label for="telefone" class="form-label">Telefone <span class="text-danger">*</span></label>
-                    <input type="tel" class="form-control" id="telefone" placeholder="+351 912345678" required>
+                    <input type="tel" class="form-control" id="telefone" placeholder="912345678" maxlength="9" pattern="9\d{8}" required>
                 </div>
             </div>
             <div class="mb-3">
@@ -76,17 +76,43 @@ $this->registerCssFile('@web/css/global.css');
                 <button class="btn btn-outline-secondary w-100 mb-2">Multibanco</button>
                 <button class="btn btn-outline-secondary w-100">Mbway</button>
             </div>
-            <button class="btn btn-dark w-100 mt-4" onclick="finalizarCompra()">Finalizar Compra</button>
+            <button class="btn btn-dark w-100 mt-4" id="finalizarCompraBtn">Finalizar Compra</button>
         </div>
     </div>
 </div>
 
 <script>
-function finalizarCompra() {
-    window.location.href = "<?= Url::to(['site/finalizar-compra']) ?>";
-}
+document.getElementById("finalizarCompraBtn").addEventListener("click", function (event) {
+    const form = document.getElementById("deliveryForm");
+
+    // Validação Manual
+    const primeiroNome = document.getElementById("primeiroNome").value.trim();
+    const ultimoNome = document.getElementById("ultimoNome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telefone = document.getElementById("telefone").value.trim();
+    const nif = document.getElementById("nif").value.trim();
+    const morada = document.getElementById("morada").value.trim();
+
+    let errors = [];
+
+    // Validar Campos Obrigatórios
+    if (!primeiroNome) errors.push("O campo 'Primeiro Nome' é obrigatório.");
+    if (!ultimoNome) errors.push("O campo 'Último Nome' é obrigatório.");
+    if (!email || !/\S+@\S+\.\S+/.test(email)) errors.push("Por favor, insira um e-mail válido.");
+    if (!telefone) {
+        errors.push("O campo 'Telefone' é obrigatório.");
+    } else if (!/^9\d{8}$/.test(telefone)) {
+        errors.push("O campo 'Telefone' deve começar com 9 e conter exatamente 9 dígitos.");
+    }
+    if (nif && !/^\d{9}$/.test(nif)) errors.push("O campo 'NIF' deve conter exatamente 9 dígitos (se preenchido).");
+    if (!morada) errors.push("O campo 'Morada' é obrigatório.");
+
+    if (errors.length > 0) {
+        event.preventDefault(); // Impede o envio do formulário
+        alert(errors.join("\n")); // Exibe o alerta com os erros
+    } else {
+        // Redirecionar para finalizar compra
+        window.location.href = "<?= Url::to(['site/finalizar-compra']) ?>";
+    }
+});
 </script>
-            </div>
-        </div>
-    </div>
-</div>
